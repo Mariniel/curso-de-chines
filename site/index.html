@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学中文 · Meu vocabulário</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f5f2; --surface: #ffffff; --border: #e3e1dc;
+  --text: #191919; --text2: #666666; --grid: #ececec;
+  --accent: #257de0; --s1: #257de0; --s2: #f47230;
+  --ok: #008a17; --okbg: #e3f5e6; --bad: #ec4647; --badbg: #fde8e8; --sel: #e6f0fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111111; --surface: #191919; --border: #333333;
+    --text: #efefef; --text2: #9c9c9c; --grid: #2a2a2a;
+    --accent: #338ced; --s1: #338ced; --s2: #e76624;
+    --ok: #0aac23; --okbg: #12301a; --bad: #eb6263; --badbg: #3a1a1a; --sel: #1b2c42;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif; background: var(--bg); color: var(--text); }
+header { display: flex; align-items: center; gap: 24px; padding: 14px 24px; background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+header h1 { font-size: 20px; margin: 0; }
+nav button { background: none; border: none; font: inherit; font-size: 15px; padding: 8px 14px; border-radius: 8px; cursor: pointer; color: var(--text2); }
+nav button.active { background: var(--sel); color: var(--text); font-weight: 600; }
+main { max-width: 900px; margin: 0 auto; padding: 24px; }
+.panel { display: none; } .panel.active { display: block; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+select, input[type=search], .btn { font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.btn { cursor: pointer; } .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+label.chk { display: flex; gap: 6px; align-items: center; font-size: 14px; color: var(--text2); }
+.status { color: var(--text2); font-size: 14px; margin-bottom: 12px; }
+.board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.col { display: flex; flex-direction: column; gap: 10px; }
+.tile { min-height: 72px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; user-select: none; padding: 6px 10px; text-align: center; transition: background .15s, border-color .15s, opacity .25s; }
+.tile .han { font-size: 30px; } .tile .pin { font-size: 13px; color: var(--text2); }
+.tile .mean { font-size: 16px; } .tile .pinbig { font-size: 20px; }
+.tile.sel { border-color: var(--accent); background: var(--sel); }
+.tile.ok { border-color: var(--ok); background: var(--okbg); }
+.tile.bad { border-color: var(--bad); background: var(--badbg); animation: shake .3s; }
+.tile.empty { visibility: hidden; cursor: default; }
+.tile.gone { opacity: 0; }
+@keyframes shake { 25% { transform: translateX(-4px);} 75% { transform: translateX(4px);} }
+.summary h2 { margin-top: 0; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat .v { font-size: 28px; font-weight: 600; } .stat .l { font-size: 13px; color: var(--text2); }
+.stat .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.chart h3 { font-size: 15px; margin: 0 0 4px; } .legend { font-size: 13px; color: var(--text2); display: flex; gap: 14px; margin-bottom: 6px; }
+.legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.chart { position: relative; }
+.chart svg { width: 100%; height: 220px; display: block; }
+.chart svg text { fill: var(--text2); font-size: 11px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+td.han { font-size: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--border); color: var(--text2); white-space: nowrap; }
+.badge.m { color: var(--ok); border-color: var(--ok); }
+.textrow { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 12px; }
+.small { font-size: 13px; color: var(--text2); }
+.tile { position: relative; }
+.tile .num { position: absolute; top: 6px; left: 9px; font-size: 12px; color: var(--text2); }
+.reader-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; position: sticky; top: 0; background: var(--surface); padding: 10px 0; z-index: 2; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.btn.on { background: var(--sel); border-color: var(--accent); }
+.reader h2.ttl { font-size: 26px; margin: 4px 0; }
+.reader h3.sec { margin: 22px 0 8px; color: var(--text2); }
+.sent { padding: 6px 8px; border-radius: 8px; cursor: pointer; margin: 2px 0; }
+.sent:hover { background: var(--sel); }
+.sent.playing { background: var(--sel); outline: 2px solid var(--accent); }
+.sent .zh { font-size: 22px; line-height: 1.6; }
+.sent .zh b { color: var(--s2); font-weight: 600; }
+.sent .py { font-size: 14px; color: var(--text2); }
+.reader.nopin .py { display: none; }
+.extra { font-size: 15px; line-height: 1.6; }
+.vocab td.han { cursor: pointer; }
+@media (max-width: 700px) { .tiles { grid-template-columns: 1fr 1fr; } .charts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>学中文</h1>
+  <nav>
+    <button data-tab="practice" class="active">Praticar</button>
+    <button data-tab="texts">Textos</button>
+    <button data-tab="progress">Progresso</button>
+    <button data-tab="words">Palavras</button>
+  </nav>
+  <label class="small" style="margin-left:auto;display:flex;gap:8px;align-items:center">Voz <select id="voiceSel" title="As vozes com ★ são as mais naturais"></select></label>
+</header>
+<main>
+  <!-- PRATICAR -->
+  <section id="practice" class="panel active">
+    <div class="card">
+      <div class="controls">
+        <select id="mode">
+          <option value="m">Caractere ↔ significado</option>
+          <option value="p">Caractere ↔ pinyin</option>
+        </select>
+        <select id="pool"></select>
+        <select id="size">
+          <option value="15">15 pares</option>
+          <option value="25" selected>25 pares</option>
+          <option value="40">40 pares</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="showPin"> mostrar pinyin nos caracteres</label>
+        <label class="chk"><input type="checkbox" id="sound" checked> som ao clicar</label>
+        <button class="btn primary" id="start">Começar</button>
+      </div>
+      <div class="status" id="status">Escolha as opções e clique em Começar. Não há cronômetro: vá no seu ritmo.</div>
+      <div class="board" id="board"><div class="col" id="left"></div><div class="col" id="right"></div></div>
+      <div class="summary" id="summary" style="display:none"></div>
+    </div>
+    <p class="small">Teclado: <b>1–5</b> selecionam a coluna da esquerda e <b>6–9 e 0</b> a da direita (o número aparece no canto de cada cartão).<br>Uma palavra conta como <b>dominada</b> quando você acerta o par 3 vezes seguidas sem errar. Um erro zera a sequência.</p>
+  </section>
+
+  <!-- TEXTOS -->
+  <section id="texts" class="panel">
+    <div class="card">
+      <div class="controls"><select id="textSel"></select></div>
+      <div class="reader-bar">
+        <button class="btn on" id="pinBtn">Pinyin: ligado</button>
+        <button class="btn primary" id="playBtn">▶ Tocar áudio</button>
+        <button class="btn" id="stopBtn">⏹ Parar</button>
+        <select id="rate"><option value="0.6">Velocidade lenta</option><option value="0.8" selected>Velocidade média</option><option value="1">Velocidade normal</option></select>
+        <span class="small">Dica: clique numa frase para ouvir só ela.</span>
+      </div>
+      <div class="reader" id="reader"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Vocabulário novo deste texto</h3>
+      <p class="small">Marque as palavras que devem entrar no Insane Matching. Clique no caractere para ouvir a pronúncia.</p>
+      <div class="controls"><button class="btn" id="allOn">Marcar todas</button><button class="btn" id="allOff">Desmarcar todas</button><button class="btn" id="readBtn"></button></div>
+      <table class="vocab"><thead><tr><th>Praticar</th><th>Caractere</th><th>Pinyin</th><th>Significado</th></tr></thead><tbody id="vocabTable"></tbody></table>
+    </div>
+    <div class="card extra" id="extra"></div>
+  </section>
+
+  <!-- PROGRESSO -->
+  <section id="progress" class="panel">
+    <div class="tiles" id="statTiles"></div>
+    <div class="card">
+      <div class="charts">
+        <div class="chart" id="chartWords"></div>
+        <div class="chart" id="chartChars"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Backup</h3>
+      <p class="small">O progresso fica salvo neste navegador. Exporte de vez em quando para não perder, ou para levar a outro computador.</p>
+      <div class="controls">
+        <button class="btn" id="exportBtn">Exportar progresso</button>
+        <label class="btn">Importar progresso <input type="file" id="importFile" accept=".json" hidden></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- PALAVRAS -->
+  <section id="words" class="panel">
+    <div class="card">
+      <div class="controls">
+        <input type="search" id="search" placeholder="Buscar (caractere, pinyin ou significado)">
+        <select id="filter">
+          <option value="all">Todas expostas</option>
+          <option value="m">Dominadas</option>
+          <option value="n">Ainda não dominadas</option>
+          <option value="locked">Ainda não expostas</option>
+        </select>
+      </div>
+      <div class="small" id="wordCount"></div>
+      <table><thead><tr><th>Caractere</th><th>Pinyin</th><th>Significado</th><th>Origem</th><th>Acertos / erros</th><th></th></tr></thead><tbody id="wordTable"></tbody></table>
+    </div>
+  </section>
+</main>
+<div class="tip" id="tip"></div>
+
+<script src="words.js"></script>
+<script>
+const KEY = 'xuezhongwen-v1';
+const today = () => new Date().toLocaleDateString('sv-SE'); // AAAA-MM-DD
+let S = JSON.parse(localStorage.getItem(KEY) || 'null') || { words: {}, textsRead: {}, history: {}, start: today() };
+S.practice ||= {};
+const save = () => { snapshot(); localStorage.setItem(KEY, JSON.stringify(S)); };
+const W = window.WORDS, BY = Object.fromEntries(W.map(w => [w.h, w]));
+const st = h => (S.words[h] ||= { c: 0, e: 0, streak: 0, manual: false });
+const exposed = w => w.g === 'base' || !!S.textsRead[w.g];
+const inPractice = w => w.g === 'base' ? S.practice[w.h] !== false : S.practice[w.h] === true;
+const mastered = w => { const s = S.words[w.h]; return !!s && (s.manual || s.streak >= 3); };
+const isHan = c => /[㐀-鿿]/.test(c);
+
+function counts() {
+  const ew = W.filter(exposed), mw = ew.filter(mastered);
+  const chars = ws => new Set(ws.flatMap(w => [...w.h].filter(isHan)));
+  return { ew: ew.length, mw: mw.length, ec: chars(ew).size, mc: chars(mw).size };
+}
+function snapshot() { S.history[today()] = counts(); }
+
+/* ---------- abas ---------- */
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
+  if (b.dataset.tab === 'progress') renderProgress();
+  if (b.dataset.tab === 'words') renderWords();
+  if (b.dataset.tab === 'texts') renderText();
+  if (b.dataset.tab !== 'texts') stopAudio();
+});
+
+/* ---------- pareamento ---------- */
+function fillPools() {
+  const sel = document.getElementById('pool'); const cur = sel.value;
+  sel.innerHTML = '<option value="all">Minha lista de prática</option><option value="weak">Lista de prática: só as não dominadas</option><option value="base">Vocabulário base (Duolingo)</option>' +
+    TEXTS.map(t => `<option value="${t.id}">${t.title} (todas as palavras novas)</option>`).join('');
+  if (cur) sel.value = cur;
+}
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let G = null; // estado do jogo
+const ROWS = 5;
+function pickQueue(pool, n) {
+  let ws = W.filter(w => pool === 'all' ? inPractice(w) : pool === 'weak' ? inPractice(w) && !mastered(w) : w.g === pool);
+  // peso: não dominadas e com erros recentes aparecem mais; dominadas entram como revisão
+  const weight = w => { const s = S.words[w.h]; if (mastered(w)) return 0.25; if (!s) return 1.5; return 1 + Math.min(s.e, 5) * 0.3 + (s.streak === 0 ? 0.5 : 0); };
+  const scored = ws.map(w => ({ w, k: Math.pow(Math.random(), 1 / weight(w)) })).sort((a, b) => b.k - a.k);
+  return scored.slice(0, n).map(x => x.w);
+}
+function answerOf(w) { return G.mode === 'm' ? w.m : w.p; }
+function canPlace(w) {
+  return !G.onBoard.some(o => o.h === w.h || answerOf(o).toLowerCase() === answerOf(w).toLowerCase()
+    || (G.mode === 'p' && o.p.normalize('NFD').replace(/[̀-ͯ]/g, '') === w.p.normalize('NFD').replace(/[̀-ͯ]/g, '') && o.p === w.p));
+}
+function nextWord() {
+  const i = G.queue.findIndex(canPlace);
+  return i < 0 ? null : G.queue.splice(i, 1)[0];
+}
+function startGame() {
+  const mode = document.getElementById('mode').value, pool = document.getElementById('pool').value;
+  const n = +document.getElementById('size').value;
+  const queue = pickQueue(pool, n);
+  if (queue.length < 2) { document.getElementById('status').textContent = 'Poucas palavras nesse grupo. Escolha outro, ou marque palavras para praticar na aba Textos.'; return; }
+  G = { mode, queue, total: queue.length, done: 0, errors: 0, onBoard: [], left: Array(ROWS).fill(null), right: Array(ROWS).fill(null), sel: null, missed: new Set(), busy: false };
+  document.getElementById('summary').style.display = 'none';
+  document.getElementById('board').style.display = '';
+  for (let r = 0; r < ROWS; r++) placePair();
+  draw(); updStatus();
+}
+function placePair() {
+  const lf = G.left.map((x, i) => x ? -1 : i).filter(i => i >= 0), rf = G.right.map((x, i) => x ? -1 : i).filter(i => i >= 0);
+  if (!lf.length || !rf.length) return false;
+  const w = nextWord(); if (!w) return false;
+  G.onBoard.push(w);
+  G.left[lf[Math.random() * lf.length | 0]] = w; G.right[rf[Math.random() * rf.length | 0]] = w;
+  return true;
+}
+const keyOf = (side, i) => side === 'L' ? String(i + 1) : String((i + 6) % 10);
+function tileHTML(w, side, i) {
+  const num = `<span class="num">${keyOf(side, i)}</span>`;
+  return num + tileInner(w, side);
+}
+function tileInner(w, side) {
+  const showPin = document.getElementById('showPin').checked;
+  if (side === 'L') return `<div class="han">${w.h}</div>${showPin && G.mode === 'm' ? `<div class="pin">${w.p}</div>` : ''}`;
+  return G.mode === 'm' ? `<div class="mean">${w.m}</div>` : `<div class="pinbig">${w.p}</div>`;
+}
+function draw() {
+  for (const [side, arr, el] of [['L', G.left, 'left'], ['R', G.right, 'right']]) {
+    const col = document.getElementById(el); col.innerHTML = '';
+    arr.forEach((w, i) => {
+      const d = document.createElement('div');
+      d.className = 'tile' + (w ? '' : ' empty');
+      d.innerHTML = w ? tileHTML(w, side, i) : '';
+      d.dataset.side = side; d.dataset.i = i;
+      if (w) d.onclick = () => clickTile(side, i, d);
+      col.appendChild(d);
+    });
+  }
+}
+function tileEl(side, i) { return document.querySelector(`#${side === 'L' ? 'left' : 'right'} .tile[data-i="${i}"]`); }
+function clickTile(side, i, el) {
+  if (G.busy) return;
+  const w = (side === 'L' ? G.left : G.right)[i]; if (!w) return;
+  if (side === 'L') say(w.h);
+  if (!G.sel) { G.sel = { side, i, w }; el.classList.add('sel'); return; }
+  if (G.sel.side === side) { tileEl(G.sel.side, G.sel.i).classList.remove('sel'); G.sel = { side, i, w }; el.classList.add('sel'); return; }
+  const a = G.sel, aEl = tileEl(a.side, a.i); G.sel = null; aEl.classList.remove('sel');
+  if (a.w.h === w.h) {
+    aEl.classList.add('ok'); el.classList.add('ok');
+    if (side === 'R') say(w.h);
+    const s = st(w.h); s.c++;
+    if (G.missed.has(w.h)) s.streak = 0; else s.streak++;
+    G.done++; save();
+    setTimeout(() => { aEl.classList.add('gone'); el.classList.add('gone'); }, 150);
+    setTimeout(() => {
+      G.left[side === 'L' ? i : a.i] = null; G.right[side === 'R' ? i : a.i] = null;
+      G.onBoard = G.onBoard.filter(o => o.h !== w.h);
+      placePair(); draw(); updStatus();
+      if (G.done >= G.total || (!G.onBoard.length)) finish();
+    }, 420);
+  } else {
+    G.errors++; G.missed.add(a.w.h);
+    const s = st(a.w.h); s.e++; s.streak = 0; save();
+    aEl.classList.add('bad'); el.classList.add('bad'); G.busy = true;
+    setTimeout(() => { aEl.classList.remove('bad'); el.classList.remove('bad'); G.busy = false; }, 450);
+  }
+}
+function updStatus() { document.getElementById('status').textContent = `Pares feitos: ${G.done} de ${G.total} · erros: ${G.errors}`; }
+function finish() {
+  document.getElementById('board').style.display = 'none';
+  const missed = [...G.missed].map(h => BY[h]);
+  const sm = document.getElementById('summary'); sm.style.display = '';
+  sm.innerHTML = `<h2>${G.errors === 0 ? '太棒了！' : '做得好！'} Rodada concluída</h2>
+    <p>${G.total} pares, ${G.errors} erro(s).</p>
+    ${missed.length ? `<p>Palavras para revisar:</p><table>${missed.map(w => `<tr><td class="han">${w.h}</td><td>${w.p}</td><td>${w.m}</td></tr>`).join('')}</table>` : ''}
+    <p><button class="btn primary" onclick="startGame()">Jogar de novo</button></p>`;
+  document.getElementById('status').textContent = '';
+}
+document.getElementById('start').onclick = startGame;
+document.addEventListener('keydown', e => {
+  if (!G || !document.getElementById('practice').classList.contains('active') || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) document.activeElement.blur();
+  const k = e.key; if (!/^[0-9]$/.test(k)) return;
+  const n = +k, side = (n >= 1 && n <= 5) ? 'L' : 'R', i = side === 'L' ? n - 1 : (n === 0 ? 4 : n - 6);
+  const el = tileEl(side, i); if (el && !el.classList.contains('empty')) { e.preventDefault(); clickTile(side, i, el); }
+});
+
+/* ---------- áudio (voz do navegador) ---------- */
+let VOICE = null, VOICES = [];
+function voiceScore(v) {
+  let sc = 0;
+  if (/^zh[-_](CN|Hans)/i.test(v.lang)) sc += 100; else if (/^zh[-_](TW|Hant)/i.test(v.lang)) sc += 20; else sc += 10;
+  if (/natural|online|neural/i.test(v.name)) sc += 50;
+  if (/xiaoxiao/i.test(v.name)) sc += 15; else if (/yunxi|xiaoyi|yunjian|xiaochen/i.test(v.name)) sc += 10;
+  if (/google/i.test(v.name)) sc += 25;
+  if (/huihui|yaoyao|kangkang|tingting/i.test(v.name)) sc += 5;
+  return sc;
+}
+function pickVoice() {
+  VOICES = speechSynthesis.getVoices().filter(v => /^zh|^cmn/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a));
+  const saved = localStorage.getItem('xuezhongwen-voice');
+  VOICE = VOICES.find(v => v.name === saved) || VOICES[0] || null;
+  const sel = document.getElementById('voiceSel'); if (!sel) return;
+  sel.innerHTML = VOICES.length ? VOICES.map(v => `<option value="${esc(v.name)}">${esc(v.name.replace(/^Microsoft /, '').replace(/ - .*$/, ''))} (${v.lang})${/natural|online|neural|google/i.test(v.name) ? ' ★' : ''}</option>`).join('') : '<option>Nenhuma voz chinesa encontrada</option>';
+  if (VOICE) sel.value = VOICE.name;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; setTimeout(pickVoice, 500); }
+document.getElementById('voiceSel').onchange = e => { VOICE = VOICES.find(v => v.name === e.target.value) || null; localStorage.setItem('xuezhongwen-voice', e.target.value); if (VOICE) { speechSynthesis.cancel(); speechSynthesis.speak(utter('你好，我们一起学中文吧。', 0.9)); } };
+function utter(text, rate) {
+  const u = new SpeechSynthesisUtterance(text.replace(/\*\*/g, ''));
+  u.lang = VOICE ? VOICE.lang : 'zh-CN'; if (VOICE) u.voice = VOICE; u.rate = rate || 0.8; return u;
+}
+function say(text) {
+  if (!('speechSynthesis' in window) || !document.getElementById('sound').checked && document.getElementById('practice').classList.contains('active')) return;
+  speechSynthesis.cancel(); speechSynthesis.speak(utter(text, 0.8));
+}
+document.getElementById('showPin').onchange = () => G && draw();
+
+/* ---------- progresso ---------- */
+function renderProgress() {
+  snapshot();
+  const c = counts();
+  document.getElementById('statTiles').innerHTML = [
+    ['Palavras expostas', c.ew, 's1'], ['Palavras dominadas', c.mw, 's2'],
+    ['Caracteres expostos', c.ec, 's1'], ['Caracteres dominados', c.mc, 's2']
+  ].map(([l, v, s]) => `<div class="stat"><div class="v">${v}</div><div class="l"><span class="sw" style="background:var(--${s})"></span>${l}</div></div>`).join('');
+  const hist = Object.entries(S.history).sort(([a], [b]) => a.localeCompare(b));
+  lineChart('chartWords', 'Palavras', hist.map(([d, v]) => ({ d, a: v.ew, b: v.mw })));
+  lineChart('chartChars', 'Caracteres', hist.map(([d, v]) => ({ d, a: v.ec, b: v.mc })));
+}
+function toggleRead(id) { if (S.textsRead[id]) delete S.textsRead[id]; else S.textsRead[id] = today(); save(); fillPools(); renderText(); }
+
+/* ---------- textos ---------- */
+let PIN = true, PLAY = null;
+function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+const mdInline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+function curText() { return TEXTS.find(t => t.id === document.getElementById('textSel').value) || TEXTS[0]; }
+function fillTextSel() { document.getElementById('textSel').innerHTML = TEXTS.map(t => `<option value="${t.id}">${t.title}</option>`).join(''); }
+function renderText() {
+  const t = curText(); if (!t) { document.getElementById('reader').innerHTML = '<p>Nenhum texto ainda.</p>'; return; }
+  let n = 0;
+  document.getElementById('reader').innerHTML = `<h2 class="ttl">${esc(t.title)}</h2><div class="small">${mdInline(t.sub)}</div>` +
+    t.sections.map(sec => `<h3 class="sec">${esc(sec.heading)}</h3>` + sec.lines.map(l => `<div class="sent" data-n="${n++}"><div class="zh">${mdInline(l.h)}</div><div class="py">${esc(l.p)}</div></div>`).join('')).join('');
+  document.getElementById('reader').classList.toggle('nopin', !PIN);
+  document.querySelectorAll('.sent').forEach(el => el.onclick = () => playFrom(+el.dataset.n, true));
+  document.getElementById('vocabTable').innerHTML = t.words.map(h => { const w = BY[h];
+    return `<tr><td><input type="checkbox" data-h="${h}" ${inPractice(w) ? 'checked' : ''}></td><td class="han" data-say="${h}">${h} 🔊</td><td>${w.p}</td><td>${w.m}</td></tr>`; }).join('');
+  document.querySelectorAll('#vocabTable input').forEach(c => c.onchange = () => { S.practice[c.dataset.h] = c.checked; save(); });
+  document.querySelectorAll('#vocabTable [data-say]').forEach(c => c.onclick = () => { stopAudio(); speechSynthesis.speak(utter(c.dataset.say, 0.8)); });
+  const rb = document.getElementById('readBtn');
+  rb.textContent = S.textsRead[t.id] ? `✓ Lido em ${S.textsRead[t.id]} (desmarcar)` : 'Marquei como lido';
+  rb.className = 'btn' + (S.textsRead[t.id] ? '' : ' primary'); rb.onclick = () => toggleRead(t.id);
+  const lines = t.extra.split('\n'); let html = '', inList = null;
+  for (const ln of lines) {
+    const li = ln.match(/^(?:- |\d+\. )(.*)/), ol = /^\d+\. /.test(ln);
+    if (li) { const tag = ol ? 'ol' : 'ul'; if (inList !== tag) { if (inList) html += `</${inList}>`; html += `<${tag}>`; inList = tag; } html += `<li>${mdInline(li[1])}</li>`; continue; }
+    if (inList) { html += `</${inList}>`; inList = null; }
+    if (ln.startsWith('## ')) html += `<h3>${mdInline(ln.slice(3))}</h3>`; else if (ln.trim()) html += `<p>${mdInline(ln)}</p>`;
+  }
+  if (inList) html += `</${inList}>`;
+  document.getElementById('extra').innerHTML = html;
+}
+function allSents() { return curText().sections.flatMap(s => s.lines); }
+function mark(n) { document.querySelectorAll('.sent').forEach(el => el.classList.toggle('playing', +el.dataset.n === n)); const el = document.querySelector(`.sent[data-n="${n}"]`); if (el && n >= 0) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+function stopAudio() { PLAY = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); mark(-1); document.getElementById('playBtn').textContent = '▶ Tocar áudio'; }
+function playFrom(n, single) {
+  if (!('speechSynthesis' in window)) { alert('Este navegador não tem voz sintetizada. Use o Edge ou o Chrome.'); return; }
+  speechSynthesis.cancel(); const token = {}; PLAY = token;
+  const ss = allSents(), rate = +document.getElementById('rate').value;
+  const step = i => {
+    if (PLAY !== token || i >= ss.length || (single && i > n)) { if (PLAY === token) stopAudio(); return; }
+    mark(i); const u = utter(ss[i].h, rate); u.onend = () => step(i + 1); u.onerror = () => { if (PLAY === token) stopAudio(); }; speechSynthesis.speak(u);
+  };
+  document.getElementById('playBtn').textContent = '⏸ Pausar'; step(n);
+}
+document.getElementById('playBtn').onclick = () => {
+  if (!('speechSynthesis' in window)) return playFrom(0);
+  if (PLAY && speechSynthesis.speaking && !speechSynthesis.paused) { speechSynthesis.pause(); document.getElementById('playBtn').textContent = '▶ Continuar'; return; }
+  if (PLAY && speechSynthesis.paused) { speechSynthesis.resume(); document.getElementById('playBtn').textContent = '⏸ Pausar'; return; }
+  const cur = document.querySelector('.sent.playing'); playFrom(cur ? +cur.dataset.n : 0);
+};
+document.getElementById('stopBtn').onclick = stopAudio;
+document.getElementById('pinBtn').onclick = () => { PIN = !PIN; const b = document.getElementById('pinBtn'); b.textContent = 'Pinyin: ' + (PIN ? 'ligado' : 'desligado'); b.classList.toggle('on', PIN); document.getElementById('reader').classList.toggle('nopin', !PIN); };
+document.getElementById('textSel').onchange = () => { stopAudio(); renderText(); };
+document.getElementById('allOn').onclick = () => { curText().words.forEach(h => S.practice[h] = true); save(); renderText(); };
+document.getElementById('allOff').onclick = () => { curText().words.forEach(h => S.practice[h] = false); save(); renderText(); };
+
+function lineChart(id, title, data) {
+  const el = document.getElementById(id);
+  const Wd = 400, H = 220, m = { l: 40, r: 12, t: 10, b: 26 };
+  const max = Math.max(10, ...data.map(x => x.a)); const nice = Math.ceil(max / 50) * 50;
+  const x = i => m.l + (data.length < 2 ? (Wd - m.l - m.r) / 2 : i * (Wd - m.l - m.r) / (data.length - 1));
+  const y = v => H - m.b - v / nice * (H - m.t - m.b);
+  const ticks = [0, nice / 2, nice];
+  const path = k => data.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join('');
+  const fmt = d => d.slice(8, 10) + '/' + d.slice(5, 7);
+  const labelIdx = data.length <= 1 ? [0] : [0, data.length - 1];
+  el.innerHTML = `<h3>${title}</h3><div class="legend"><span><i style="background:var(--s1)"></i>Expostas</span><span><i style="background:var(--s2)"></i>Dominadas</span></div>
+  <svg viewBox="0 0 ${Wd} ${H}" preserveAspectRatio="none" role="img" aria-label="${title} expostas e dominadas ao longo do tempo">
+    ${ticks.map(t => `<line x1="${m.l}" x2="${Wd - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`).join('')}
+    ${labelIdx.map(i => `<text x="${x(i)}" y="${H - 6}" text-anchor="${data.length > 1 ? (i ? 'end' : 'start') : 'middle'}">${fmt(data[i].d)}</text>`).join('')}
+    <path d="${path('a')}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="${path('b')}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round"/>
+    ${data.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.a)}" r="${data.length < 15 ? 4 : 0}" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><circle cx="${x(i)}" cy="${y(p.b)}" r="${data.length < 15 ? 4 : 0}" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/>`).join('')}
+    <line class="cross" y1="${m.t}" y2="${H - m.b}" stroke="var(--text2)" stroke-dasharray="3 3" style="display:none"/>
+    <rect x="${m.l}" y="${m.t}" width="${Wd - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>
+  </svg>`;
+  const svg = el.querySelector('svg'), cross = svg.querySelector('.cross'), tip = document.getElementById('tip');
+  svg.onmousemove = e => {
+    const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * Wd;
+    let best = 0; data.forEach((p, i) => { if (Math.abs(x(i) - px) < Math.abs(x(best) - px)) best = i; });
+    const p = data[best]; cross.setAttribute('x1', x(best)); cross.setAttribute('x2', x(best)); cross.style.display = '';
+    tip.innerHTML = `<b>${fmt(p.d)}</b><br><span style="color:var(--s1)">●</span> Expostas: ${p.a}<br><span style="color:var(--s2)">●</span> Dominadas: ${p.b}`;
+    tip.style.display = 'block'; tip.style.left = (e.pageX + 14) + 'px'; tip.style.top = (e.pageY - 10) + 'px';
+  };
+  svg.onmouseleave = () => { cross.style.display = 'none'; tip.style.display = 'none'; };
+}
+
+/* ---------- palavras ---------- */
+function renderWords() {
+  const q = document.getElementById('search').value.trim().toLowerCase(), f = document.getElementById('filter').value;
+  const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  let ws = W.filter(w => f === 'locked' ? !exposed(w) : exposed(w) && (f === 'all' || (f === 'm') === mastered(w)));
+  if (q) ws = ws.filter(w => w.h.includes(q) || strip(w.p).replace(/ /g, '').includes(strip(q).replace(/ /g, '')) || strip(w.m).includes(strip(q)));
+  document.getElementById('wordCount').textContent = `${ws.length} palavra(s)`;
+  document.getElementById('wordTable').innerHTML = ws.map(w => {
+    const s = S.words[w.h] || { c: 0, e: 0 }, m = mastered(w);
+    return `<tr><td class="han">${w.h}</td><td>${w.p}</td><td>${w.m}</td><td class="small">${w.g === 'base' ? 'base' : w.g}</td><td class="small">${s.c} / ${s.e}</td>
+      <td><button class="badge ${m ? 'm' : ''}" onclick="toggleManual('${w.h}')" title="Clique para marcar ou desmarcar">${m ? '✓ dominada' : 'marcar como dominada'}</button></td></tr>`;
+  }).join('');
+}
+function toggleManual(h) { const s = st(h), w = BY[h]; if (mastered(w)) { s.manual = false; s.streak = Math.min(s.streak, 2); } else s.manual = true; save(); renderWords(); }
+document.getElementById('search').oninput = renderWords;
+document.getElementById('filter').onchange = renderWords;
+
+/* ---------- backup ---------- */
+document.getElementById('exportBtn').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }));
+  a.download = `progresso-chines-${today()}.json`; a.click();
+};
+document.getElementById('importFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { try { const d = JSON.parse(t); if (!d.words) throw 0; S = d; save(); fillPools(); renderProgress(); alert('Progresso importado.'); } catch { alert('Arquivo inválido.'); } });
+};
+
+fillPools(); fillTextSel(); save();
+</script>
+</body>
+</html>
