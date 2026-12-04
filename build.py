@@ -57,6 +57,12 @@ for g in groups:
     t['words'] = [w['h'] for w in words if w['g'] == g]
     texts.append(t)
 
+# em quais capítulos cada palavra aparece (regra dos 10 capítulos)
+def plain(t): return ''.join(l['h'] for sec in t['sections'] for l in sec['lines']).replace('*', '')
+bodies = {t['id']: plain(t) for t in texts}
+for w in words:
+    w['t'] = [tid for tid, b in bodies.items() if w['h'] in b]
+
 out = root / 'site' / 'words.js'
 out.write_text('// Gerado por build.py. Não edite à mão.\n'
                f'window.WORDS = {json.dumps(words, ensure_ascii=False)};\n'

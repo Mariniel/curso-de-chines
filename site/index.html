@@ -117,7 +117,7 @@ td.han { font-size: 20px; }
       <div class="board" id="board"><div class="col" id="left"></div><div class="col" id="right"></div></div>
       <div class="summary" id="summary" style="display:none"></div>
     </div>
-    <p class="small">Teclado: <b>1–5</b> selecionam a coluna da esquerda e <b>6–9 e 0</b> a da direita (o número aparece no canto de cada cartão).<br>Uma palavra conta como <b>dominada</b> quando você acerta o par 3 vezes seguidas sem errar. Um erro zera a sequência.</p>
+    <p class="small">Teclado: <b>1–5</b> selecionam a coluna da esquerda e <b>6–9 e 0</b> a da direita (o número aparece no canto de cada cartão).<br>Uma palavra conta como <b>dominada</b> quando aparece em 10 capítulos que você marcou como lidos, ou quando você acerta o par 3 vezes seguidas aqui (um erro zera a sequência).</p>
   </section>
 
   <!-- TEXTOS -->
@@ -174,7 +174,7 @@ td.han { font-size: 20px; }
         </select>
       </div>
       <div class="small" id="wordCount"></div>
-      <table><thead><tr><th>Caractere</th><th>Pinyin</th><th>Significado</th><th>Origem</th><th>Acertos / erros</th><th></th></tr></thead><tbody id="wordTable"></tbody></table>
+      <table><thead><tr><th>Caractere</th><th>Pinyin</th><th>Significado</th><th>Origem</th><th>Capítulos lidos</th><th>Acertos / erros</th><th></th></tr></thead><tbody id="wordTable"></tbody></table>
     </div>
   </section>
 </main>
@@ -191,7 +191,9 @@ const W = window.WORDS, BY = Object.fromEntries(W.map(w => [w.h, w]));
 const st = h => (S.words[h] ||= { c: 0, e: 0, streak: 0, manual: false });
 const exposed = w => w.g === 'base' || !!S.textsRead[w.g];
 const inPractice = w => w.g === 'base' ? S.practice[w.h] !== false : S.practice[w.h] === true;
-const mastered = w => { const s = S.words[w.h]; return !!s && (s.manual || s.streak >= 3); };
+const RULE = 10; // palavra dominada ao aparecer em 10 capítulos lidos
+const chaptersSeen = w => (w.t || []).filter(id => S.textsRead[id]).length;
+const mastered = w => { const s = S.words[w.h]; return (!!s && (s.manual || s.streak >= 3)) || chaptersSeen(w) >= RULE; };
 const isHan = c => /[㐀-鿿]/.test(c);
 
 function counts() {
@@ -468,7 +470,7 @@ function renderWords() {
   document.getElementById('wordCount').textContent = `${ws.length} palavra(s)`;
   document.getElementById('wordTable').innerHTML = ws.map(w => {
     const s = S.words[w.h] || { c: 0, e: 0 }, m = mastered(w);
-    return `<tr><td class="han">${w.h}</td><td>${w.p}</td><td>${w.m}</td><td class="small">${w.g === 'base' ? 'base' : w.g}</td><td class="small">${s.c} / ${s.e}</td>
+    return `<tr><td class="han">${w.h}</td><td>${w.p}</td><td>${w.m}</td><td class="small">${w.g === 'base' ? 'base' : w.g}</td><td class="small">${chaptersSeen(w)} / ${RULE}</td><td class="small">${s.c} / ${s.e}</td>
       <td><button class="badge ${m ? 'm' : ''}" onclick="toggleManual('${w.h}')" title="Clique para marcar ou desmarcar">${m ? '✓ dominada' : 'marcar como dominada'}</button></td></tr>`;
   }).join('');
 }

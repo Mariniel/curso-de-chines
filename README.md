@@ -11,16 +11,18 @@ Não precisa de internet, conta, servidor nem instalação. É só baixar e abri
 
 ```
 textos/            Capítulos da história em Markdown (texto01.md, texto02.md, ...)
-textos/roteiro.md  Plano da história para 100 capítulos
+textos/roteiro.md  Roteiro da história (cerca de 664 capítulos, todo o HSK 3.0)
 site/index.html    O site de estudo (abra este arquivo no navegador)
 site/words.js      Vocabulário e textos usados pelo site (gerado pelo build.py)
 vocab_base.tsv     Vocabulário de partida (o que um aluno no meio do Duolingo já conhece)
 vocab_textoNN.tsv  Palavras novas de cada capítulo
 build.py           Gera site/words.js a partir dos .tsv e dos capítulos
 check.py           Confere cada capítulo (caracteres fora do vocabulário, palavras novas não usadas, revisão)
+tracker.py         Mostra as próximas palavras novas e as que precisam de revisão (python tracker.py 27)
+plano/             Vocabulário do HSK 3.0 e a distribuição das palavras pelos capítulos
 ```
 
-Até agora: **6 capítulos** e **476 palavras** (base + palavras novas dos capítulos).
+Até agora: **26 capítulos** e **850 palavras** (base + palavras novas dos capítulos). A meta é cobrir todo o vocabulário do HSK 3.0 (10.969 palavras) com cerca de 16 palavras novas por capítulo.
 
 ## Como usar
 
@@ -38,8 +40,8 @@ Dê dois cliques em `site/index.html`. Ele abre no navegador e funciona totalmen
 
 O site tem quatro abas:
 
-- **Praticar:** exercício de pares no estilo "matching" do Duolingo (caractere ↔ significado, caractere ↔ pinyin), **sem contagem regressiva**. Dá para escolher o grupo de palavras e quantos pares (15, 25 ou 40), mostrar pinyin e ligar ou desligar o som. Atalhos de teclado: 1–5 na coluna da esquerda, 6–9 e 0 na da direita. Uma palavra conta como **dominada** quando você acerta o par 3 vezes seguidas.
-- **Textos:** os capítulos da história com pinyin e áudio. O botão **▶ Tocar áudio** lê o texto em voz alta e destaca a frase atual.
+- **Praticar:** exercício de pares no estilo "matching" do Duolingo (caractere ↔ significado, caractere ↔ pinyin), **sem contagem regressiva**. Dá para escolher o grupo de palavras e quantos pares (15, 25 ou 40), mostrar pinyin e ligar ou desligar o som. Atalhos de teclado: 1–5 na coluna da esquerda, 6–9 e 0 na da direita. Uma palavra conta como **dominada** quando você acerta o par 3 vezes seguidas, quando você a marca manualmente ou quando ela aparece em 10 capítulos que você marcou como lidos.
+- **Textos:** os capítulos da história com pinyin e áudio. O botão **▶ Tocar áudio** lê o texto em voz alta e destaca a frase atual. Abaixo de cada texto fica a lista de palavras novas, com uma caixa **Praticar** para escolher quais entram no exercício, e o botão **Marquei como lido**.
 - **Progresso:** gráfico com a quantidade de palavras e caracteres a que você foi exposto e quantos domina, ao longo do tempo.
 - **Palavras:** a lista de todo o vocabulário. Clique em uma palavra para ouvir a pronúncia.
 
