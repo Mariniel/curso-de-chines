@@ -22,7 +22,7 @@ tracker.py         Mostra as próximas palavras novas e as que precisam de revis
 plano/             Vocabulário do HSK 3.0 e a distribuição das palavras pelos capítulos
 ```
 
-Até agora: **36 capítulos** e **1010 palavras** (base + palavras novas dos capítulos). A meta é cobrir todo o vocabulário do HSK 3.0 (10.969 palavras) com cerca de 16 palavras novas por capítulo.
+Até agora: **46 capítulos** e **1170 palavras** (base + palavras novas dos capítulos). A meta é cobrir todo o vocabulário do HSK 3.0 (10.969 palavras) com cerca de 16 palavras novas por capítulo.
 
 ## Como usar
 
