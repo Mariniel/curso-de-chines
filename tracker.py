@@ -16,7 +16,7 @@ def body(md):
 chapters = sorted(root.glob('textos/texto*.md'), key=lambda p: int(re.sub(r'\D', '', p.stem)))
 texts = {int(re.sub(r'\D', '', p.stem)): body(p) for p in chapters}
 words = {}
-for f in sorted(root.glob('vocab_*.tsv')):
+for f in sorted(root.glob('vocab_*.tsv'), key=lambda p: (0 if 'base' in p.stem else 1, int(re.sub(r'\D', '', p.stem) or 0))):
     for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
         words.setdefault(r['hanzi'], f.stem.replace('vocab_', ''))
 plan = list(csv.DictReader(open(root/'plano/plano_capitulos.tsv', encoding='utf-8'), delimiter='\t'))

@@ -7,7 +7,7 @@ def load(f): return list(csv.DictReader(open(f, encoding='utf-8'), delimiter='\t
 known = {r['hanzi'] for r in load(root/'vocab_base.tsv')}
 names = set('林风小月青云宗黑月宗陈林雪星石咚砰王大山张小花雨高飞冷心')
 prev_new = set()
-for tsv in sorted(root.glob('vocab_texto*.tsv')):
+for tsv in sorted(root.glob('vocab_texto*.tsv'), key=lambda p: (0 if 'base' in p.stem else 1, int(re.sub(r'\D', '', p.stem) or 0))):
     n = tsv.stem.replace('vocab_', ''); md = root/'textos'/f'{n}.md'
     rows = load(tsv); new = [r['hanzi'] for r in rows]
     s = md.read_text(encoding='utf-8')

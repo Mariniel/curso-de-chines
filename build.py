@@ -9,7 +9,7 @@ from pathlib import Path
 root = Path(__file__).parent
 words, seen = [], set()
 groups = []
-for f in sorted(root.glob('vocab_*.tsv')):
+for f in sorted(root.glob('vocab_*.tsv'), key=lambda p: (0 if 'base' in p.stem else 1, int(re.sub(r'\D', '', p.stem) or 0))):
     group = f.stem.replace('vocab_', '')
     groups.append(group)
     for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
