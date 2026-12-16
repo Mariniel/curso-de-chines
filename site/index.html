@@ -82,6 +82,33 @@ td.han { font-size: 20px; }
 .reader.nopin .py { display: none; }
 .extra { font-size: 15px; line-height: 1.6; }
 .vocab td.han { cursor: pointer; }
+/* início */
+.hero { position: relative; overflow: hidden; border-radius: 16px; padding: 36px 32px; margin-bottom: 20px; color: #fff;
+  background: radial-gradient(circle at 100% 100%, rgba(244,114,48,.45), transparent 45%), linear-gradient(135deg, #17418a 0%, #257de0 65%, #4fa3f7 100%); }
+.hero .bgchars { position: absolute; right: -10px; top: -30px; font-size: 180px; line-height: 1; opacity: .12; letter-spacing: -10px; pointer-events: none; user-select: none; }
+.hero h2 { font-size: 40px; margin: 0 0 4px; letter-spacing: 2px; }
+.hero .sub { font-size: 18px; opacity: .92; margin: 0 0 14px; }
+.hero p { max-width: 560px; line-height: 1.6; margin: 0 0 22px; opacity: .95; }
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .btn { border: none; font-weight: 600; padding: 11px 18px; }
+.hero .btn.light { background: #fff; color: #1b4f9c; }
+.hero .btn.ghost { background: rgba(255,255,255,.16); color: #fff; outline: 1px solid rgba(255,255,255,.5); }
+.notice { display: flex; gap: 14px; align-items: flex-start; border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; border: 1px solid #e8c170; background: #fff7e3; color: #5b4300; }
+.notice.good { border-color: var(--ok); background: var(--okbg); color: var(--text); }
+.notice .ic { font-size: 26px; line-height: 1; }
+.notice .h { display: block; font-weight: 700; margin-bottom: 2px; }
+.notice p { margin: 0 0 10px; line-height: 1.5; font-size: 14px; }
+.notice .controls { margin: 0; }
+.notice a.btn { text-decoration: none; display: inline-block; }
+@media (prefers-color-scheme: dark) { .notice { background: #2e2511; border-color: #6b5420; color: #f1dfb4; } }
+.continue { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.continue .zh { font-size: 20px; font-weight: 600; }
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+.feat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; cursor: pointer; display: flex; gap: 14px; align-items: flex-start; transition: border-color .15s, transform .15s; text-align: left; font: inherit; color: var(--text); }
+.feat:hover { border-color: var(--accent); transform: translateY(-2px); }
+.feat .ic { font-size: 30px; width: 48px; height: 48px; border-radius: 12px; background: var(--sel); display: flex; align-items: center; justify-content: center; flex: none; }
+.feat .t { display: block; margin: 0 0 4px; font-size: 16px; font-weight: 600; } .feat .d { display: block; font-size: 14px; color: var(--text2); line-height: 1.45; }
+@media (max-width: 700px) { .features { grid-template-columns: 1fr; } .hero { padding: 28px 22px; } .hero h2 { font-size: 32px; } .hero .bgchars { font-size: 120px; } }
 @media (max-width: 700px) { .tiles { grid-template-columns: 1fr 1fr; } .charts { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -89,7 +116,8 @@ td.han { font-size: 20px; }
 <header>
   <h1>学中文</h1>
   <nav>
-    <button data-tab="practice" class="active">Praticar</button>
+    <button data-tab="home" class="active">Início</button>
+    <button data-tab="practice">Praticar</button>
     <button data-tab="texts">Textos</button>
     <button data-tab="progress">Progresso</button>
     <button data-tab="words">Palavras</button>
@@ -102,8 +130,45 @@ td.han { font-size: 20px; }
   </div>
 </header>
 <main>
+  <!-- INÍCIO -->
+  <section id="home" class="panel active">
+    <div class="hero">
+      <div class="bgchars" aria-hidden="true">星石</div>
+      <h2>学中文</h2>
+      <div class="sub">Chinês simplificado com leitura graduada</div>
+      <p>Aprenda lendo <b>星石 · A Pedra Estelar</b>, uma história de fantasia em capítulos curtos, com pinyin, áudio e palavras novas a cada capítulo. Depois, fixe o vocabulário com exercícios de pares, sem pressa e sem contagem regressiva.</p>
+      <div class="cta">
+        <button class="btn light" data-go="texts">📖 Ler a história</button>
+        <button class="btn ghost" data-go="practice">🧩 Praticar palavras</button>
+      </div>
+    </div>
+
+    <div class="notice" id="edgeNotice"></div>
+
+    <div class="card" id="continueCard">
+      <div class="continue">
+        <div>
+          <div class="small" id="continueLabel">Continue de onde parou</div>
+          <div class="zh" id="continueTitle"></div>
+        </div>
+        <button class="btn primary" id="continueBtn">Continuar leitura →</button>
+      </div>
+    </div>
+
+    <div class="tiles" id="homeTiles"></div>
+
+    <div class="features">
+      <button class="feat" data-go="texts"><span class="ic">📖</span><span><span class="t">Textos</span><span class="d">Os capítulos da história com pinyin linha a linha. Clique numa frase para ouvir, ou toque o capítulo inteiro.</span></span></button>
+      <button class="feat" data-go="practice"><span class="ic">🧩</span><span><span class="t">Praticar</span><span class="d">Ligue caracteres a significados ou ao pinyin. Uma palavra fica dominada quando você acerta 3 vezes seguidas.</span></span></button>
+      <button class="feat" data-go="progress"><span class="ic">📈</span><span><span class="t">Progresso</span><span class="d">Veja quantas palavras e caracteres você já viu e quantos domina, dia após dia.</span></span></button>
+      <button class="feat" data-go="words"><span class="ic">🔤</span><span><span class="t">Palavras</span><span class="d">Todo o vocabulário, com busca, filtros e pronúncia de cada palavra.</span></span></button>
+    </div>
+
+    <p class="small" style="text-align:center">Sem cadastro. O progresso fica salvo no seu navegador<span id="homeDrive"> e, se você entrar com o Google, também no seu Google Drive</span>. <a href="privacidade.html">Privacidade</a></p>
+  </section>
+
   <!-- PRATICAR -->
-  <section id="practice" class="panel active">
+  <section id="practice" class="panel">
     <div class="card">
       <div class="controls">
         <select id="mode">
@@ -217,6 +282,7 @@ function snapshot() { S.history[today()] = counts(); }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
+  if (b.dataset.tab === 'home') renderHome();
   if (b.dataset.tab === 'progress') renderProgress();
   if (b.dataset.tab === 'words') renderWords();
   if (b.dataset.tab === 'texts') renderText();
@@ -521,6 +587,7 @@ function normalize(d) {
 function refreshViews() {
   fillPools();
   const tab = document.querySelector('nav button.active').dataset.tab;
+  if (tab === 'home') renderHome();
   if (tab === 'progress') renderProgress();
   if (tab === 'words') renderWords();
   if (tab === 'texts') renderText();
@@ -668,7 +735,44 @@ function startSync() {
   });
 }
 
-fillPools(); fillTextSel(); persist(); startSync();
+/* ---------- início ---------- */
+const goTab = t => { document.querySelector(`nav button[data-tab="${t}"]`).click(); window.scrollTo(0, 0); };
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goTab(b.dataset.go));
+const IS_EDGE = /Edg\//.test(navigator.userAgent);
+function renderEdgeNotice() {
+  const n = document.getElementById('edgeNotice');
+  n.classList.toggle('good', IS_EDGE);
+  n.innerHTML = IS_EDGE
+    ? `<span class="ic">✅</span><div><span class="h">Você está no Microsoft Edge</span><p>Ótimo! O Edge tem as vozes chinesas mais naturais. Escolha uma voz com ★ no seletor <b>Voz</b>, no topo da página.</p></div>`
+    : `<span class="ic">💡</span><div><span class="h">Para uma experiência melhor, abra este site no Microsoft Edge</span>
+       <p>O áudio dos textos e das palavras usa a voz do próprio navegador, e o Edge tem as vozes em chinês mais naturais (as "Natural" e "Online"). Em outros navegadores a voz pode soar robótica ou nem existir.</p>
+       <div class="controls"><a class="btn primary" href="https://www.microsoft.com/edge/download" target="_blank" rel="noopener">Baixar o Edge</a>
+       <button class="btn" id="copyLink">Copiar o link do site</button></div></div>`;
+  const c = document.getElementById('copyLink');
+  if (c) c.onclick = () => navigator.clipboard.writeText(location.href.split('#')[0]).then(() => { c.textContent = 'Link copiado ✓'; }, () => { c.textContent = location.href.split('#')[0]; });
+}
+function renderHome() {
+  const c = counts();
+  document.getElementById('homeTiles').innerHTML = [
+    ['Palavras expostas', c.ew, 's1'], ['Palavras dominadas', c.mw, 's2'],
+    ['Caracteres expostos', c.ec, 's1'], ['Caracteres dominados', c.mc, 's2']
+  ].map(([l, v, s]) => `<div class="stat"><div class="v">${v}</div><div class="l"><span class="sw" style="background:var(--${s})"></span>${l}</div></div>`).join('');
+  const started = Object.keys(S.textsRead).length > 0;
+  const next = TEXTS.find(t => !S.textsRead[t.id]);
+  const card = document.getElementById('continueCard');
+  card.hidden = !next;
+  if (next) {
+    document.getElementById('continueLabel').textContent = started ? 'Continue de onde parou' : 'Comece pelo primeiro capítulo';
+    document.getElementById('continueTitle').textContent = next.title;
+    const btn = document.getElementById('continueBtn');
+    btn.textContent = started ? 'Continuar leitura →' : 'Começar a ler →';
+    btn.onclick = () => { document.getElementById('textSel').value = next.id; goTab('texts'); };
+  }
+  document.getElementById('homeDrive').hidden = !CLIENT_ID;
+}
+renderEdgeNotice();
+
+fillPools(); fillTextSel(); persist(); startSync(); renderHome();
 </script>
 </body>
 </html>
