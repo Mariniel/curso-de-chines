@@ -32,6 +32,8 @@ main { max-width: 900px; margin: 0 auto; padding: 24px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
 .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
 select, input[type=search], .btn { font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.sync { display: flex; gap: 8px; align-items: center; } .sync[hidden] { display: none; }
+.sync .err { color: var(--bad); }
 .btn { cursor: pointer; } .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
 label.chk { display: flex; gap: 6px; align-items: center; font-size: 14px; color: var(--text2); }
 .status { color: var(--text2); font-size: 14px; margin-bottom: 12px; }
@@ -93,6 +95,11 @@ td.han { font-size: 20px; }
     <button data-tab="words">Palavras</button>
   </nav>
   <label class="small" style="margin-left:auto;display:flex;gap:8px;align-items:center">Voz <select id="voiceSel" title="As vozes com ★ são as mais naturais"></select></label>
+  <div class="sync" id="syncBox" hidden>
+    <span class="small" id="syncMsg"></span>
+    <button class="btn primary" id="gBtn">Entrar com Google</button>
+    <button class="btn" id="gOut" hidden>Sair</button>
+  </div>
 </header>
 <main>
   <!-- PRATICAR -->
@@ -152,8 +159,9 @@ td.han { font-size: 20px; }
       </div>
     </div>
     <div class="card">
-      <h3 style="margin-top:0">Backup</h3>
-      <p class="small">O progresso fica salvo neste navegador. Exporte de vez em quando para não perder, ou para levar a outro computador.</p>
+      <h3 style="margin-top:0">Onde fica o seu progresso</h3>
+      <p class="small">Sem login, o progresso fica salvo só neste navegador. Exporte de vez em quando para não perder, ou para levar a outro computador.</p>
+      <p class="small" id="driveNote" hidden>Com <b>Entrar com Google</b> (no topo da página), o progresso também é salvo no seu Google Drive, numa pasta oculta que só este site acessa (ela não aparece nos seus arquivos e o site não vê mais nada do seu Drive). Assim você continua de onde parou em qualquer aparelho. <a href="privacidade.html">Privacidade</a></p>
       <div class="controls">
         <button class="btn" id="exportBtn">Exportar progresso</button>
         <label class="btn">Importar progresso <input type="file" id="importFile" accept=".json" hidden></label>
@@ -180,13 +188,15 @@ td.han { font-size: 20px; }
 </main>
 <div class="tip" id="tip"></div>
 
+<script src="config.js"></script>
 <script src="words.js"></script>
 <script>
 const KEY = 'xuezhongwen-v1';
 const today = () => new Date().toLocaleDateString('sv-SE'); // AAAA-MM-DD
 let S = JSON.parse(localStorage.getItem(KEY) || 'null') || { words: {}, textsRead: {}, history: {}, start: today() };
 S.practice ||= {};
-const save = () => { snapshot(); localStorage.setItem(KEY, JSON.stringify(S)); };
+const persist = () => { snapshot(); localStorage.setItem(KEY, JSON.stringify(S)); };
+const save = () => { persist(); markDirty(); }; // toda mudança feita pelo usuário passa por aqui
 const W = window.WORDS, BY = Object.fromEntries(W.map(w => [w.h, w]));
 const st = h => (S.words[h] ||= { c: 0, e: 0, streak: 0, manual: false });
 const exposed = w => w.g === 'base' || !!S.textsRead[w.g];
@@ -486,10 +496,179 @@ document.getElementById('exportBtn').onclick = () => {
 };
 document.getElementById('importFile').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
-  f.text().then(t => { try { const d = JSON.parse(t); if (!d.words) throw 0; S = d; save(); fillPools(); renderProgress(); alert('Progresso importado.'); } catch { alert('Arquivo inválido.'); } });
+  f.text().then(t => { try { const d = JSON.parse(t); if (!d.words) throw 0; S = normalize(d); save(); refreshViews(); alert('Progresso importado.'); } catch { alert('Arquivo inválido.'); } });
 };
 
-fillPools(); fillTextSel(); save();
+
+/* ---------- sincronização com o Google Drive ----------
+   O progresso fica sempre no localStorage. Se o usuário entrar com o Google,
+   uma cópia vai para a pasta oculta do app no Drive dele (appDataFolder).
+   Não há servidor: o navegador fala direto com a API do Drive. */
+const CLIENT_ID = ((window.CONFIG || {}).googleClientId || '').trim();
+const SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+const SYNC_KEY = 'xuezhongwen-sync', TOKEN_KEY = 'xuezhongwen-token', FILE_NAME = 'progresso-chines.json';
+const DRIVE = 'https://www.googleapis.com/drive/v3/files', UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
+const hasData = x => Object.keys(x.words).length + Object.keys(x.textsRead).length > 0;
+// on: o usuário ligou a sincronização; remoteMod: versão do arquivo no Drive que já está aqui; dirty: há mudanças locais ainda não enviadas
+let SYNC = JSON.parse(localStorage.getItem(SYNC_KEY) || 'null') || { on: false, fileId: null, remoteMod: null, dirty: hasData(S) };
+let TOKEN = null, tokenClient = null, syncTimer = null, syncing = null, changeSeq = 0;
+const saveSync = () => localStorage.setItem(SYNC_KEY, JSON.stringify(SYNC));
+
+function normalize(d) {
+  d.words ||= {}; d.textsRead ||= {}; d.history ||= {}; d.practice ||= {}; d.start ||= today();
+  return d;
+}
+function refreshViews() {
+  fillPools();
+  const tab = document.querySelector('nav button.active').dataset.tab;
+  if (tab === 'progress') renderProgress();
+  if (tab === 'words') renderWords();
+  if (tab === 'texts') renderText();
+}
+function markDirty() {
+  changeSeq++; SYNC.dirty = true; saveSync();
+  if (SYNC.on && tokenOk()) { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 4000); }
+}
+
+// Junta dois progressos quando os dois lados mudaram (ex.: estudou no celular e no computador sem internet)
+function mergeProgress(a, b) {
+  const act = x => x ? (x.c || 0) + (x.e || 0) : -1;
+  const o = { words: {}, textsRead: {}, history: {}, practice: { ...b.practice, ...a.practice }, start: [a.start, b.start].filter(Boolean).sort()[0] };
+  for (const h of new Set([...Object.keys(a.words), ...Object.keys(b.words)])) {
+    const x = a.words[h], y = b.words[h];
+    o.words[h] = { ...(act(y) > act(x) ? y : x) };
+  }
+  for (const [id, d] of [...Object.entries(a.textsRead), ...Object.entries(b.textsRead)])
+    if (!o.textsRead[id] || d < o.textsRead[id]) o.textsRead[id] = d;
+  for (const d of new Set([...Object.keys(a.history), ...Object.keys(b.history)])) {
+    const x = a.history[d] || {}, y = b.history[d] || {};
+    o.history[d] = Object.fromEntries(['ew', 'mw', 'ec', 'mc'].map(k => [k, Math.max(x[k] || 0, y[k] || 0)]));
+  }
+  return o;
+}
+
+/* --- interface --- */
+function setSyncUI(state, msg) {
+  const box = document.getElementById('syncBox'), m = document.getElementById('syncMsg');
+  const btn = document.getElementById('gBtn'), out = document.getElementById('gOut');
+  box.hidden = state === 'off';
+  document.getElementById('driveNote').hidden = state === 'off';
+  m.classList.toggle('err', state === 'err');
+  const hm = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  m.textContent = {
+    out: '', need: 'Progresso salvo só neste navegador.', busy: 'Sincronizando…',
+    ok: `☁ Salvo no Google Drive às ${hm()}`, err: msg || 'Erro ao sincronizar.'
+  }[state] ?? '';
+  btn.hidden = state === 'ok' || state === 'busy';
+  btn.textContent = state === 'out' ? 'Entrar com Google' : state === 'err' ? 'Tentar de novo' : 'Reconectar Google Drive';
+  out.hidden = !SYNC.on || state === 'out';
+}
+
+/* --- login (Google Identity Services, token só no navegador) --- */
+function tokenOk() {
+  if (!TOKEN) return false;
+  const t = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || 'null');
+  if (!t || t.exp < Date.now()) { TOKEN = null; sessionStorage.removeItem(TOKEN_KEY); return false; }
+  return true;
+}
+function initGoogle() {
+  const s = document.createElement('script');
+  s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+  s.onload = () => {
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: CLIENT_ID, scope: SCOPE,
+      callback: r => {
+        if (r.error) return setSyncUI('err', 'Login cancelado.');
+        if (!google.accounts.oauth2.hasGrantedAllScopes(r, SCOPE))
+          return setSyncUI('err', 'Marque a permissão do Google Drive para salvar o progresso.');
+        TOKEN = r.access_token;
+        sessionStorage.setItem(TOKEN_KEY, JSON.stringify({ t: TOKEN, exp: Date.now() + (r.expires_in - 120) * 1000 }));
+        SYNC.on = true; saveSync(); sync();
+      },
+      error_callback: e => setSyncUI('err', e && e.type === 'popup_closed' ? 'Login cancelado.' : 'Não deu para abrir o login do Google. Veja se o navegador bloqueou a janela.')
+    });
+  };
+  s.onerror = () => setSyncUI('err', 'Sem conexão com o Google. O progresso continua salvo neste navegador.');
+  document.head.appendChild(s);
+}
+document.getElementById('gBtn').onclick = () => {
+  if (SYNC.on && tokenOk()) return sync();
+  if (!tokenClient) return setSyncUI('err', 'O login do Google ainda está carregando. Tente de novo em alguns segundos.');
+  tokenClient.requestAccessToken({ prompt: '' }); // precisa ser chamado direto no clique, senão o navegador bloqueia a janela
+};
+document.getElementById('gOut').onclick = () => {
+  if (TOKEN && window.google) google.accounts.oauth2.revoke(TOKEN, () => {});
+  TOKEN = null; sessionStorage.removeItem(TOKEN_KEY);
+  SYNC = { on: false, fileId: null, remoteMod: null, dirty: true }; saveSync();
+  setSyncUI('out');
+};
+
+/* --- API do Drive --- */
+async function api(url, opt = {}) {
+  if (!tokenOk()) throw Object.assign(new Error('auth'), { auth: true });
+  const r = await fetch(url, { ...opt, headers: { ...(opt.headers || {}), Authorization: 'Bearer ' + TOKEN } });
+  if (r.status === 401) { TOKEN = null; sessionStorage.removeItem(TOKEN_KEY); throw Object.assign(new Error('auth'), { auth: true }); }
+  if (!r.ok) throw new Error(`O Google Drive respondeu com erro ${r.status}. O progresso continua salvo neste navegador.`);
+  return r.json();
+}
+function upload(fileId, body) {
+  const fields = 'fields=id,modifiedTime';
+  if (fileId) return api(`${UPLOAD}/${fileId}?uploadType=media&${fields}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body });
+  const b = 'xzw' + Math.random().toString(36).slice(2);
+  const meta = JSON.stringify({ name: FILE_NAME, parents: ['appDataFolder'], mimeType: 'application/json' });
+  return api(`${UPLOAD}?uploadType=multipart&${fields}`, {
+    method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${b}` },
+    body: `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`
+  });
+}
+function sync() {
+  if (syncing) return syncing;
+  clearTimeout(syncTimer);
+  syncing = (async () => {
+    try {
+      setSyncUI('busy');
+      const seq = changeSeq;
+      const q = encodeURIComponent(`name='${FILE_NAME}' and trashed=false`);
+      const { files } = await api(`${DRIVE}?spaces=appDataFolder&q=${q}&orderBy=modifiedTime desc&fields=files(id,modifiedTime)`);
+      const f = files[0];
+      if (f && f.modifiedTime !== SYNC.remoteMod) {
+        // o Drive tem uma versão que este navegador ainda não viu
+        const R = normalize(await api(`${DRIVE}/${f.id}?alt=media`));
+        S = SYNC.dirty ? mergeProgress(S, R) : R;
+        persist(); refreshViews();
+        SYNC.fileId = f.id; SYNC.remoteMod = f.modifiedTime;
+      }
+      if (!f || SYNC.dirty) {
+        const meta = await upload(f && f.id, JSON.stringify(S));
+        SYNC.fileId = meta.id; SYNC.remoteMod = meta.modifiedTime;
+      }
+      SYNC.dirty = changeSeq !== seq; // mudou algo enquanto sincronizava?
+      saveSync(); setSyncUI('ok');
+      if (SYNC.dirty) syncTimer = setTimeout(sync, 4000);
+    } catch (e) {
+      console.error(e);
+      setSyncUI(e.auth ? 'need' : 'err', e.message);
+    } finally { syncing = null; }
+  })();
+  return syncing;
+}
+
+function startSync() {
+  if (!CLIENT_ID) return setSyncUI('off'); // sem Client ID configurado: só localStorage
+  initGoogle();
+  const t = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || 'null');
+  if (t) TOKEN = t.t;
+  if (!SYNC.on) setSyncUI('out');
+  else if (tokenOk()) sync();
+  else setSyncUI('need');
+  // ao voltar para a aba, busca o que mudou em outro aparelho; ao sair, envia o que falta
+  document.addEventListener('visibilitychange', () => {
+    if (!SYNC.on || !tokenOk()) return;
+    if (!document.hidden || SYNC.dirty) sync();
+  });
+}
+
+fillPools(); fillTextSel(); persist(); startSync();
 </script>
 </body>
 </html>

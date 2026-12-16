@@ -5,7 +5,7 @@ Um curso de chinês **simplificado** para quem fala português, feito para estud
 1. **Uma história em capítulos** (*星石, A Pedra Estelar*), uma fantasia de cultivo no estilo dos romances chineses de artes marciais. Cada capítulo tem de 400 a 1.500 caracteres, pinyin linha a linha, tradução das palavras novas e revisão de palavras de capítulos anteriores.
 2. **Um site offline** para estudar o vocabulário, com exercícios de pares, leitura com áudio e um gráfico de progresso.
 
-Não precisa de internet, conta, servidor nem instalação. É só baixar e abrir o arquivo no navegador.
+**Use online:** <https://mariniel.github.io/curso-de-chines/>. Ou baixe e abra o arquivo no navegador: funciona offline, sem conta, servidor nem instalação.
 
 ## O que tem aqui
 
@@ -13,6 +13,7 @@ Não precisa de internet, conta, servidor nem instalação. É só baixar e abri
 textos/            Capítulos da história em Markdown (texto01.md, texto02.md, ...)
 textos/roteiro.md  Roteiro da história (cerca de 664 capítulos, todo o HSK 3.0)
 site/index.html    O site de estudo (abra este arquivo no navegador)
+site/config.js     ID do cliente do Google para o "Entrar com Google" (veja GOOGLE_DRIVE.md)
 site/words.js      Vocabulário e textos usados pelo site (gerado pelo build.py)
 vocab_base.tsv     Vocabulário de partida (o que um aluno no meio do Duolingo já conhece)
 vocab_textoNN.tsv  Palavras novas de cada capítulo
@@ -26,7 +27,9 @@ Até agora: **146 capítulos** e **2770 palavras** (base + palavras novas dos ca
 
 ## Como usar
 
-### 1. Baixar
+Abra <https://mariniel.github.io/curso-de-chines/> e pule para o passo 2. Para usar offline, baixe o repositório:
+
+### 1. Baixar (opcional)
 
 - **Sem Git:** clique no botão verde **Code** no topo desta página e escolha **Download ZIP**. Descompacte a pasta onde quiser.
 - **Com Git:**
@@ -55,6 +58,8 @@ O progresso fica guardado **no navegador** (localStorage). Isso significa que:
 
 - ele continua lá quando você fecha e reabre o site no mesmo navegador;
 - ele **não** passa sozinho para outro navegador ou computador, e some se você limpar os dados do navegador.
+
+Para levar o progresso entre aparelhos automaticamente, clique em **Entrar com Google** no topo do site: o progresso passa a ser salvo também no **seu** Google Drive, numa pasta oculta que só o site acessa. Cada pessoa usa a própria conta e começa do zero. (O botão só aparece se o site tiver um ID de cliente do Google configurado em `site/config.js`; veja [GOOGLE_DRIVE.md](GOOGLE_DRIVE.md).)
 
 Use **Exportar progresso** para baixar um arquivo `.json` como backup e **Importar progresso** para carregá-lo em outro navegador ou computador. Arquivos `progresso*.json` são ignorados pelo Git, então o seu progresso pessoal não vai parar no repositório.
 
