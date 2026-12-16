@@ -41,7 +41,7 @@ Abra <https://mariniel.github.io/curso-de-chines/> e pule para o passo 2. Para u
 
 Dê dois cliques em `site/index.html`. Ele abre no navegador e funciona totalmente offline.
 
-O site tem quatro abas:
+O site tem cinco abas. A primeira, **Início**, apresenta o curso, mostra o seu resumo e o próximo capítulo, e avisa que o áudio fica melhor no Microsoft Edge. As outras são:
 
 - **Praticar:** exercício de pares no estilo "matching" do Duolingo (caractere ↔ significado, caractere ↔ pinyin), **sem contagem regressiva**. Dá para escolher o grupo de palavras e quantos pares (15, 25 ou 40), mostrar pinyin e ligar ou desligar o som. Atalhos de teclado: 1–5 na coluna da esquerda, 6–9 e 0 na da direita. Uma palavra conta como **dominada** quando você acerta o par 3 vezes seguidas, quando você a marca manualmente ou quando ela aparece em 10 capítulos que você marcou como lidos.
 - **Textos:** os capítulos da história com pinyin e áudio. O botão **▶ Tocar áudio** lê o texto em voz alta e destaca a frase atual. Abaixo de cada texto fica a lista de palavras novas, com uma caixa **Praticar** para escolher quais entram no exercício, e o botão **Marquei como lido**.
