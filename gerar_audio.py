@@ -10,9 +10,10 @@ Uso:
     python gerar_audio.py palavras     # só as palavras
 
 Cada capítulo vira UMA requisição ao Azure; o script usa as marcas de tempo de
-cada palavra (WordBoundary) para cortar o áudio em uma gravação por frase:
-    site/audio/t/<textoNN>/<n>.mp3   (n = número da frase no capítulo, a partir de 0)
-    site/audio/w/<palavra>.mp3
+cada palavra (WordBoundary) para saber onde começa cada frase:
+    site/audio/t/<textoNN>.mp3   (capítulo inteiro, tocado sem pausas)
+    site/audio/t/<textoNN>.json  (segundo em que começa cada frase + fim do áudio)
+    site/audio/w/<palavra>.mp3   (uma gravação por palavra)
 No fim, regrava site/audio/audio.js, a lista do que tem gravação.
 Precisa de ffmpeg no PATH. Plano gratuito (F0): 500 mil caracteres por mês,
 e cada caractere chinês conta como 2.
@@ -69,28 +70,37 @@ def synth(items, raw):
         time.sleep(20 * (attempt + 1))
     raise RuntimeError('falhou depois de 5 tentativas')
 
-def cut(raw, offs, wb, outs):
+def encode(src, dst, s0=None, dur=None):
+    cmd = ['ffmpeg', '-v', 'error', '-y'] + (['-ss', f'{s0:.3f}', '-t', f'{dur:.3f}'] if s0 is not None else []) + ['-i', src]
+    if s0 is not None: cmd += ['-af', f'afade=t=in:d=0.02,afade=t=out:st={max(0, dur - 0.05):.3f}:d=0.05']
+    subprocess.run(cmd + ['-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '32k', str(dst)], check=True)
+
+def bounds_of(offs, wb):
     spans = []
     for a, b in offs:
         ws = [x for x in wb if a <= x[0] < b]
-        if not ws: return False
+        if not ws: return None
         spans.append((ws[0][1], ws[-1][1] + ws[-1][2]))
-    bounds = [max(0, spans[0][0] - 0.15)] + [(spans[i][1] + spans[i + 1][0]) / 2 for i in range(len(spans) - 1)] + [spans[-1][1] + 0.35]
-    for i, o in enumerate(outs):
-        s0, dur = bounds[i], bounds[i + 1] - bounds[i]
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{s0:.3f}', '-t', f'{dur:.3f}', '-i', raw,
-                        '-af', f'afade=t=in:d=0.02,afade=t=out:st={max(0, dur - 0.05):.3f}:d=0.05',
-                        '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '32k', str(o)], check=True)
+    return [max(0, spans[0][0] - 0.15)] + [(spans[i][1] + spans[i + 1][0]) / 2 for i in range(len(spans) - 1)] + [spans[-1][1] + 0.35]
+
+def cut(raw, offs, wb, outs):
+    b = bounds_of(offs, wb)
+    if not b: return False
+    for i, o in enumerate(outs): encode(raw, o, b[i], b[i + 1] - b[i])
     return True
 
 def do_text(t, tmp):
     lines = [l['h'].replace('*', '') for sec in t['sections'] for l in sec['lines']]
-    d = AUD / 't' / t['id']; d.mkdir(parents=True, exist_ok=True)
-    outs = [d / f'{i}.mp3' for i in range(len(lines))]
-    if all(o.exists() for o in outs): return
+    (AUD / 't').mkdir(parents=True, exist_ok=True)
+    mp3, js = AUD / 't' / f'{t["id"]}.mp3', AUD / 't' / f'{t["id"]}.json'
+    if mp3.exists() and js.exists(): return
     raw = f'{tmp}/{t["id"]}.mp3'
     offs, wb = synth(lines, raw)
-    print(t['id'], 'ok' if cut(raw, offs, wb, outs) else 'SEM MARCAS DE TEMPO')
+    b = bounds_of(offs, wb)
+    if not b: print(t['id'], 'SEM MARCAS DE TEMPO'); return
+    encode(raw, mp3, b[0], b[-1] - b[0])
+    js.write_text(json.dumps([round(x - b[0], 3) for x in b]))
+    print(t['id'], 'ok')
 
 def do_words(batch, k, tmp):
     outs = [AUD / 'w' / f'{h}.mp3' for h in batch]
@@ -103,8 +113,10 @@ def manifest(W, T):
     t = {}
     for x in T:
         n = sum(len(s['lines']) for s in x['sections'])
-        d = AUD / 't' / x['id']
-        if n and all((d / f'{i}.mp3').exists() for i in range(n)): t[x['id']] = n
+        js = AUD / 't' / f'{x["id"]}.json'
+        if n and js.exists() and (AUD / 't' / f'{x["id"]}.mp3').exists():
+            tm = json.loads(js.read_text())
+            if len(tm) == n + 1: t[x['id']] = tm
     w = [x['h'] for x in W if (AUD / 'w' / f'{x["h"]}.mp3').exists()]
     (AUD / 'audio.js').write_text('// Gerado por gerar_audio.py. Lista do áudio gravado (voz ' + VOICE + ').\n'
         f'window.AUDIO = {json.dumps({"voice": VOICE, "t": t, "w": "|".join(w)}, ensure_ascii=False)};\n', encoding='utf-8')

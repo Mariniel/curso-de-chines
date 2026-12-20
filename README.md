@@ -50,7 +50,7 @@ O site tem cinco abas. A primeira, **Início**, apresenta o curso, mostra o seu 
 
 ### 3. Áudio
 
-O site toca **áudio natural gravado** (voz neural *Xiaoxiao* do Azure, em MP3), então a voz é a mesma em qualquer navegador, no computador ou no celular. Os arquivos ficam em `site/audio/`: uma gravação por frase de cada capítulo (`audio/t/textoNN/N.mp3`) e uma por palavra do vocabulário (`audio/w/<palavra>.mp3`). O seletor **Voz** mostra "Xiaoxiao natural (gravada)" como padrão, e o controle de velocidade também vale para as gravações.
+O site toca **áudio natural gravado** (voz neural *Xiaoxiao* do Azure, em MP3), então a voz é a mesma em qualquer navegador, no computador ou no celular. Os arquivos ficam em `site/audio/`: um MP3 contínuo por capítulo (`audio/t/textoNN.mp3`, com os tempos de cada frase em `textoNN.json`, para o site destacar a frase que está tocando) e uma por palavra do vocabulário (`audio/w/<palavra>.mp3`). O seletor **Voz** mostra "Xiaoxiao natural (gravada)" como padrão, e o controle de velocidade também vale para as gravações.
 
 Se faltar a gravação de algum capítulo ou palavra, o site usa a voz sintetizada do navegador para aquele trecho. Você também pode escolher uma voz do navegador no seletor; as melhores estão no **Microsoft Edge** (vozes "Natural" / "Online"), seguido do Chrome.
 

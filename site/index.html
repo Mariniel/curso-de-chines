@@ -412,7 +412,7 @@ const AUD = new Audio(); AUD.preload = 'auto';
 let USE_MP3 = localStorage.getItem('xuezhongwen-mp3') !== '0';
 const AW = new Set(window.AUDIO && AUDIO.w ? AUDIO.w.split('|') : []);
 const hasW = h => USE_MP3 && AW.has(h);
-const hasT = id => USE_MP3 && !!(window.AUDIO && AUDIO.t && AUDIO.t[id]);
+const hasT = id => USE_MP3 && !!(window.AUDIO && AUDIO.t && Array.isArray(AUDIO.t[id]));
 const mp3Rate = r => r >= 1 ? 1 : r >= 0.8 ? 0.9 : 0.75;
 function clip(url, rate, done) {
   let fired = false; const fin = ok => { if (!fired) { fired = true; done(ok); } };
@@ -515,21 +515,30 @@ function mark(n) { document.querySelectorAll('.sent').forEach(el => el.classList
 function stopAudio() { PLAY = null; PAUSED = null; hush(); mark(-1); document.getElementById('playBtn').textContent = '▶ Tocar áudio'; }
 let PAUSED = null;
 function playFrom(n, single) {
-  const t = curText(), mp3 = hasT(t.id);
-  if (!mp3 && !('speechSynthesis' in window)) { alert('Este capítulo ainda não tem áudio gravado e este navegador não tem voz sintetizada.'); return; }
+  const t = curText(), tm = hasT(t.id) ? AUDIO.t[t.id] : null;
+  if (!tm && !('speechSynthesis' in window)) { alert('Este capítulo ainda não tem áudio gravado e este navegador não tem voz sintetizada.'); return; }
   hush(); PAUSED = null; const token = {}; PLAY = token;
   const ss = allSents(), rate = +document.getElementById('rate').value;
   const step = i => {
     if (PLAY !== token || i >= ss.length || (single && i > n)) { if (PLAY === token) stopAudio(); return; }
     mark(i);
-    const tts = () => {
-      if (!('speechSynthesis' in window)) { stopAudio(); return; }
-      const u = utter(ss[i].h, rate); u.onend = () => { if (PLAY === token) step(i + 1); }; u.onerror = () => { if (PLAY === token) stopAudio(); }; speechSynthesis.speak(u);
-    };
-    if (mp3) clip(`audio/t/${t.id}/${i}.mp3`, mp3Rate(rate), ok => { if (PLAY !== token) return; if (ok) setTimeout(() => PLAY === token && !PAUSED && step(i + 1), 120); else tts(); });
-    else tts();
+    if (!('speechSynthesis' in window)) { stopAudio(); return; }
+    const u = utter(ss[i].h, rate); u.onend = () => { if (PLAY === token) step(i + 1); }; u.onerror = () => { if (PLAY === token) stopAudio(); }; speechSynthesis.speak(u);
   };
-  document.getElementById('playBtn').textContent = '⏸ Pausar'; step(n);
+  document.getElementById('playBtn').textContent = '⏸ Pausar';
+  if (!tm) { step(n); return; }
+  // capítulo inteiro num MP3 só; a frase destacada segue o tempo do áudio
+  let cur = n; const end = single ? tm[n + 1] : Infinity;
+  const tick = () => {
+    if (PLAY !== token) return;
+    const x = AUD.currentTime;
+    if (x >= end - 0.03) { stopAudio(); return; }
+    let i = cur; while (i + 1 < ss.length && x >= tm[i + 1]) i++;
+    if (i !== cur) { cur = i; mark(i); }
+    requestAnimationFrame(tick);
+  };
+  clip(`audio/t/${t.id}.mp3#t=${tm[n]}`, mp3Rate(rate), ok => { if (PLAY !== token) return; if (ok) stopAudio(); else step(cur); });
+  mark(n); requestAnimationFrame(tick);
 }
 document.getElementById('playBtn').onclick = () => {
   const pb = document.getElementById('playBtn'), ss = 'speechSynthesis' in window;
@@ -540,6 +549,7 @@ document.getElementById('playBtn').onclick = () => {
   const cur = document.querySelector('.sent.playing'); playFrom(cur ? +cur.dataset.n : 0);
 };
 document.getElementById('stopBtn').onclick = stopAudio;
+document.getElementById('rate').onchange = e => { AUD.playbackRate = AUD.defaultPlaybackRate = mp3Rate(+e.target.value); };
 document.getElementById('pinBtn').onclick = () => { PIN = !PIN; const b = document.getElementById('pinBtn'); b.textContent = 'Pinyin: ' + (PIN ? 'ligado' : 'desligado'); b.classList.toggle('on', PIN); document.getElementById('reader').classList.toggle('nopin', !PIN); };
 document.getElementById('textSel').onchange = () => { stopAudio(); renderText(); };
 document.getElementById('allOn').onclick = () => { curText().words.forEach(h => S.practice[h] = true); save(); renderText(); };
