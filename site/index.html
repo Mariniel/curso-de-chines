@@ -255,6 +255,7 @@ td.han { font-size: 20px; }
 
 <script src="config.js"></script>
 <script src="words.js"></script>
+<script src="audio/audio.js"></script>
 <script>
 const KEY = 'xuezhongwen-v1';
 const today = () => new Date().toLocaleDateString('sv-SE'); // AAAA-MM-DD
@@ -406,7 +407,27 @@ document.addEventListener('keydown', e => {
   const el = tileEl(side, i); if (el && !el.classList.contains('empty')) { e.preventDefault(); clickTile(side, i, el); }
 });
 
-/* ---------- áudio (voz do navegador) ---------- */
+/* ---------- áudio: MP3 gravados (Azure, voz Xiaoxiao) com reserva na voz do navegador ---------- */
+const AUD = new Audio(); AUD.preload = 'auto';
+let USE_MP3 = localStorage.getItem('xuezhongwen-mp3') !== '0';
+const AW = new Set(window.AUDIO && AUDIO.w ? AUDIO.w.split('|') : []);
+const hasW = h => USE_MP3 && AW.has(h);
+const hasT = id => USE_MP3 && !!(window.AUDIO && AUDIO.t && AUDIO.t[id]);
+const mp3Rate = r => r >= 1 ? 1 : r >= 0.8 ? 0.9 : 0.75;
+function clip(url, rate, done) {
+  let fired = false; const fin = ok => { if (!fired) { fired = true; done(ok); } };
+  AUD.onended = () => fin(true); AUD.onerror = () => fin(false);
+  AUD.src = url; AUD.playbackRate = rate; AUD.defaultPlaybackRate = rate;
+  if ('preservesPitch' in AUD) AUD.preservesPitch = true;
+  AUD.play().catch(e => { if (e && e.name !== 'AbortError') fin(false); });
+}
+function hush() { AUD.onended = AUD.onerror = null; AUD.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function ttsSay(text, rate) { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); speechSynthesis.speak(utter(text, rate)); }
+function speakWord(h, rate) {
+  rate = rate || 0.8; hush();
+  if (hasW(h)) clip('audio/w/' + encodeURIComponent(h) + '.mp3', mp3Rate(rate), ok => { if (!ok) ttsSay(h, rate); });
+  else ttsSay(h, rate);
+}
 let VOICE = null, VOICES = [];
 function voiceScore(v) {
   let sc = 0;
@@ -418,22 +439,30 @@ function voiceScore(v) {
   return sc;
 }
 function pickVoice() {
-  VOICES = speechSynthesis.getVoices().filter(v => /^zh|^cmn/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a));
+  VOICES = !('speechSynthesis' in window) ? [] : speechSynthesis.getVoices().filter(v => /^zh|^cmn/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a));
   const saved = localStorage.getItem('xuezhongwen-voice');
   VOICE = VOICES.find(v => v.name === saved) || VOICES[0] || null;
   const sel = document.getElementById('voiceSel'); if (!sel) return;
-  sel.innerHTML = VOICES.length ? VOICES.map(v => `<option value="${esc(v.name)}">${esc(v.name.replace(/^Microsoft /, '').replace(/ - .*$/, ''))} (${v.lang})${/natural|online|neural|google/i.test(v.name) ? ' ★' : ''}</option>`).join('') : '<option>Nenhuma voz chinesa encontrada</option>';
-  if (VOICE) sel.value = VOICE.name;
+  const rec = window.AUDIO ? '<option value="__mp3">Xiaoxiao natural (gravada) ★★</option>' : '';
+  sel.innerHTML = rec + (VOICES.length ? VOICES.map(v => `<option value="${esc(v.name)}">${esc(v.name.replace(/^Microsoft /, '').replace(/ - .*$/, ''))} (${v.lang})${/natural|online|neural|google/i.test(v.name) ? ' ★' : ''}</option>`).join('') : (rec ? '' : '<option>Nenhuma voz chinesa encontrada</option>'));
+  if (USE_MP3 && rec) sel.value = '__mp3'; else if (VOICE) sel.value = VOICE.name;
 }
-if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; setTimeout(pickVoice, 500); }
-document.getElementById('voiceSel').onchange = e => { VOICE = VOICES.find(v => v.name === e.target.value) || null; localStorage.setItem('xuezhongwen-voice', e.target.value); if (VOICE) { speechSynthesis.cancel(); speechSynthesis.speak(utter('你好，我们一起学中文吧。', 0.9)); } };
+pickVoice();
+if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = pickVoice; setTimeout(pickVoice, 500); }
+document.getElementById('voiceSel').onchange = e => {
+  stopAudio();
+  if (e.target.value === '__mp3') { USE_MP3 = true; localStorage.setItem('xuezhongwen-mp3', '1'); speakWord('你好', 1); return; }
+  USE_MP3 = false; localStorage.setItem('xuezhongwen-mp3', '0');
+  VOICE = VOICES.find(v => v.name === e.target.value) || null; localStorage.setItem('xuezhongwen-voice', e.target.value);
+  if (VOICE) ttsSay('你好，我们一起学中文吧。', 0.9);
+};
 function utter(text, rate) {
   const u = new SpeechSynthesisUtterance(text.replace(/\*\*/g, ''));
   u.lang = VOICE ? VOICE.lang : 'zh-CN'; if (VOICE) u.voice = VOICE; u.rate = rate || 0.8; return u;
 }
 function say(text) {
-  if (!('speechSynthesis' in window) || !document.getElementById('sound').checked && document.getElementById('practice').classList.contains('active')) return;
-  speechSynthesis.cancel(); speechSynthesis.speak(utter(text, 0.8));
+  if (!document.getElementById('sound').checked && document.getElementById('practice').classList.contains('active')) return;
+  speakWord(text, 0.8);
 }
 document.getElementById('showPin').onchange = () => G && draw();
 
@@ -467,7 +496,7 @@ function renderText() {
   document.getElementById('vocabTable').innerHTML = t.words.map(h => { const w = BY[h];
     return `<tr><td><input type="checkbox" data-h="${h}" ${inPractice(w) ? 'checked' : ''}></td><td class="han" data-say="${h}">${h} 🔊</td><td>${w.p}</td><td>${w.m}</td></tr>`; }).join('');
   document.querySelectorAll('#vocabTable input').forEach(c => c.onchange = () => { S.practice[c.dataset.h] = c.checked; save(); });
-  document.querySelectorAll('#vocabTable [data-say]').forEach(c => c.onclick = () => { stopAudio(); speechSynthesis.speak(utter(c.dataset.say, 0.8)); });
+  document.querySelectorAll('#vocabTable [data-say]').forEach(c => c.onclick = () => { stopAudio(); speakWord(c.dataset.say, 0.8); });
   const rb = document.getElementById('readBtn');
   rb.textContent = S.textsRead[t.id] ? `✓ Lido em ${S.textsRead[t.id]} (desmarcar)` : 'Marquei como lido';
   rb.className = 'btn' + (S.textsRead[t.id] ? '' : ' primary'); rb.onclick = () => toggleRead(t.id);
@@ -483,21 +512,31 @@ function renderText() {
 }
 function allSents() { return curText().sections.flatMap(s => s.lines); }
 function mark(n) { document.querySelectorAll('.sent').forEach(el => el.classList.toggle('playing', +el.dataset.n === n)); const el = document.querySelector(`.sent[data-n="${n}"]`); if (el && n >= 0) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-function stopAudio() { PLAY = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); mark(-1); document.getElementById('playBtn').textContent = '▶ Tocar áudio'; }
+function stopAudio() { PLAY = null; PAUSED = null; hush(); mark(-1); document.getElementById('playBtn').textContent = '▶ Tocar áudio'; }
+let PAUSED = null;
 function playFrom(n, single) {
-  if (!('speechSynthesis' in window)) { alert('Este navegador não tem voz sintetizada. Use o Edge ou o Chrome.'); return; }
-  speechSynthesis.cancel(); const token = {}; PLAY = token;
+  const t = curText(), mp3 = hasT(t.id);
+  if (!mp3 && !('speechSynthesis' in window)) { alert('Este capítulo ainda não tem áudio gravado e este navegador não tem voz sintetizada.'); return; }
+  hush(); PAUSED = null; const token = {}; PLAY = token;
   const ss = allSents(), rate = +document.getElementById('rate').value;
   const step = i => {
     if (PLAY !== token || i >= ss.length || (single && i > n)) { if (PLAY === token) stopAudio(); return; }
-    mark(i); const u = utter(ss[i].h, rate); u.onend = () => step(i + 1); u.onerror = () => { if (PLAY === token) stopAudio(); }; speechSynthesis.speak(u);
+    mark(i);
+    const tts = () => {
+      if (!('speechSynthesis' in window)) { stopAudio(); return; }
+      const u = utter(ss[i].h, rate); u.onend = () => { if (PLAY === token) step(i + 1); }; u.onerror = () => { if (PLAY === token) stopAudio(); }; speechSynthesis.speak(u);
+    };
+    if (mp3) clip(`audio/t/${t.id}/${i}.mp3`, mp3Rate(rate), ok => { if (PLAY !== token) return; if (ok) setTimeout(() => PLAY === token && !PAUSED && step(i + 1), 120); else tts(); });
+    else tts();
   };
   document.getElementById('playBtn').textContent = '⏸ Pausar'; step(n);
 }
 document.getElementById('playBtn').onclick = () => {
-  if (!('speechSynthesis' in window)) return playFrom(0);
-  if (PLAY && speechSynthesis.speaking && !speechSynthesis.paused) { speechSynthesis.pause(); document.getElementById('playBtn').textContent = '▶ Continuar'; return; }
-  if (PLAY && speechSynthesis.paused) { speechSynthesis.resume(); document.getElementById('playBtn').textContent = '⏸ Pausar'; return; }
+  const pb = document.getElementById('playBtn'), ss = 'speechSynthesis' in window;
+  if (PLAY && PAUSED === 'mp3') { PAUSED = null; AUD.play(); pb.textContent = '⏸ Pausar'; return; }
+  if (PLAY && PAUSED === 'tts') { PAUSED = null; speechSynthesis.resume(); pb.textContent = '⏸ Pausar'; return; }
+  if (PLAY && !AUD.paused) { PAUSED = 'mp3'; AUD.pause(); pb.textContent = '▶ Continuar'; return; }
+  if (PLAY && ss && speechSynthesis.speaking) { PAUSED = 'tts'; speechSynthesis.pause(); pb.textContent = '▶ Continuar'; return; }
   const cur = document.querySelector('.sent.playing'); playFrom(cur ? +cur.dataset.n : 0);
 };
 document.getElementById('stopBtn').onclick = stopAudio;
@@ -546,7 +585,7 @@ function renderWords() {
   document.getElementById('wordCount').textContent = `${ws.length} palavra(s)`;
   document.getElementById('wordTable').innerHTML = ws.map(w => {
     const s = S.words[w.h] || { c: 0, e: 0 }, m = mastered(w);
-    return `<tr><td class="han">${w.h}</td><td>${w.p}</td><td>${w.m}</td><td class="small">${w.g === 'base' ? 'base' : w.g}</td><td class="small">${chaptersSeen(w)} / ${RULE}</td><td class="small">${s.c} / ${s.e}</td>
+    return `<tr><td class="han" style="cursor:pointer" title="Ouvir" onclick="speakWord('${w.h}')">${w.h} 🔊</td><td>${w.p}</td><td>${w.m}</td><td class="small">${w.g === 'base' ? 'base' : w.g}</td><td class="small">${chaptersSeen(w)} / ${RULE}</td><td class="small">${s.c} / ${s.e}</td>
       <td><button class="badge ${m ? 'm' : ''}" onclick="toggleManual('${w.h}')" title="Clique para marcar ou desmarcar">${m ? '✓ dominada' : 'marcar como dominada'}</button></td></tr>`;
   }).join('');
 }
