@@ -9,36 +9,45 @@
 
 一个月以后，法院开始**审判**德先生。他在法院里说出了龙总的一切。
 Yí ge yuè yǐhòu, fǎyuàn kāishǐ shěnpàn Dé xiānsheng. Tā zài fǎyuàn lǐ shuōchūle Lóng zǒng de yíqiè.
+> Um mês depois, o tribunal começou a julgar o senhor De. No tribunal, ele contou tudo sobre o presidente Long.
 
 国家拿走了他所有的**荣誉**。可是法官说：「**基于**他对警察的帮助，**判决**会**相对**轻一些。」
 Guójiā názǒule tā suǒyǒu de róngyù. Kěshì fǎguān shuō: "Jīyú tā duì jǐngchá de bāngzhù, pànjué huì xiāngduì qīng yìxiē."
+> O país lhe tirou todas as honrarias. Mas o juiz disse: "Considerando a ajuda que ele deu à polícia, a sentença será relativamente mais leve."
 
 ## 二
 
 审判结束，德先生坐上警车。路上，一辆黑色的**轿车**追了上来。车里有一个**杀手**！
 Shěnpàn jiéshù, Dé xiānsheng zuòshàng jǐngchē. Lù shang, yí liàng hēisè de jiàochē zhuīle shànglai. Chē lǐ yǒu yí ge shāshǒu!
+> Terminado o julgamento, o senhor De entrou no carro da polícia. No caminho, um sedã preto veio atrás. Dentro havia um assassino!
 
 **瞬间**，林风从路边跳了出来，用光挡住了那辆车。杀手想把林风**甩**开，可是车一动也不能动。
 Shùnjiān, Lín Fēng cóng lù biān tiàole chūlai, yòng guāng dǎngzhùle nà liàng chē. Shāshǒu xiǎng bǎ Lín Fēng shuǎikāi, kěshì chē yí dòng yě bù néng dòng.
+> Num instante, Lin Feng saltou da beira da estrada e bloqueou o carro com a luz. O assassino tentou se livrar de Lin Feng, mas o carro não se mexia nada.
 
 杀手说，是龙总叫他来的。当天晚上，警察**依**法**逮捕**了龙总。
 Shāshǒu shuō, shì Lóng zǒng jiào tā lái de. Dàngtiān wǎnshang, jǐngchá yīfǎ dàibǔle Lóng zǒng.
+> O assassino disse que foi o presidente Long quem o mandou. Naquela mesma noite, a polícia prendeu o presidente Long conforme a lei.
 
 ## 三
 
 德先生的女儿住进了云城的医院。冷心每天给她做光的治疗，肿瘤一天比一天小。
 Dé xiānsheng de nǚ'ér zhùjìnle Yúnchéng de yīyuàn. Lěng Xīn měi tiān gěi tā zuò guāng de zhìliáo, zhǒngliú yì tiān bǐ yì tiān xiǎo.
+> A filha do senhor De foi internada no hospital de Yuncheng. Leng Xin lhe fazia tratamento com luz todo dia, e o tumor diminuía dia após dia.
 
 她很**乖**，每天在纸上**涂**颜色，画了很多房子，房子上都有红色的**瓦**。她把画**粘**在墙上。
 Tā hěn guāi, měi tiān zài zhǐ shang tú yánsè, huàle hěn duō fángzi, fángzi shang dōu yǒu hóngsè de wǎ. Tā bǎ huà zhān zài qiáng shang.
+> Ela era muito boazinha; todo dia pintava no papel e desenhou muitas casas, todas com telhas vermelhas. Ela colava os desenhos na parede.
 
 ## 四
 
 她给林风写了一张小卡片：「谢谢你们没有恨我的爸爸。我很**感激**。」
 Tā gěi Lín Fēng xiěle yì zhāng xiǎo kǎpiàn: "Xièxie nǐmen méiyǒu hèn wǒ de bàba. Wǒ hěn gǎnjī."
+> Ela escreveu um cartãozinho a Lin Feng: "Obrigada por não odiarem o meu pai. Sou muito grata."
 
 林风把卡片放在了自己的桌子上。
 Lín Fēng bǎ kǎpiàn fàng zài le zìjǐ de zhuōzi shang.
+> Lin Feng colocou o cartão em cima da própria mesa.
 
 ## 生词 · Glossário (palavras novas)
 
