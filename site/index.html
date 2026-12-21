@@ -470,7 +470,8 @@ function say(text) {
 document.getElementById('showPin').onchange = () => G && draw();
 
 /* ---------- progresso ---------- */
-const PRE = { w: 400, c: 275 }; // o que o aluno já domina ao começar o curso
+// o que o aluno já domina ao começar o curso: o vocabulário inicial (vocab_base.tsv)
+const PRE = (() => { const b = W.filter(w => w.g === 'base'); return { w: b.length, c: new Set(b.flatMap(w => [...w.h].filter(isHan))).size }; })();
 function renderProgress() {
   snapshot();
   const c = counts();
@@ -479,7 +480,7 @@ function renderProgress() {
     ['Caracteres expostos', c.ec, 's1'], ['Caracteres dominados', c.mc, 's2']
   ].map(([l, v, s]) => `<div class="stat"><div class="v">${v}</div><div class="l"><span class="sw" style="background:var(--${s})"></span>${l}</div></div>`).join('');
   const hist = Object.entries(S.history).sort(([a], [b]) => a.localeCompare(b)).map(([d, v]) => [d, { ...v }]);
-  // pré-requisito do curso: no primeiro ponto, 400 palavras e 275 caracteres já dominados
+  // pré-requisito do curso: no primeiro ponto, todo o vocabulário inicial já dominado
   if (hist.length === 1) hist.unshift([hist[0][0], { ...hist[0][1] }]);
   if (hist.length) { const f = hist[0][1];
     f.mw = Math.max(f.mw || 0, PRE.w); f.ew = Math.max(f.ew || 0, f.mw);
