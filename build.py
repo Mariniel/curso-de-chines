@@ -38,7 +38,10 @@ def parse_text(md_path):
             i += 1; continue
         if mode == 'body' and ln and han(ln) and not ln.startswith(('>', '|', '-')):
             pin = lines[i + 1].strip() if i + 1 < len(lines) else ''
-            cur['lines'].append({'h': ln.strip(), 'p': pin}); i += 2; continue
+            item = {'h': ln.strip(), 'p': pin}; i += 2
+            if i < len(lines) and lines[i].startswith('> '):  # tradução logo abaixo do pinyin
+                item['t'] = lines[i][2:].strip(); i += 1
+            cur['lines'].append(item); continue
         if mode == 'gloss' and ln.startswith('**'):
             mode = 'extra'
         if mode == 'extra' and ln.strip() != '---':

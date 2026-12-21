@@ -80,6 +80,8 @@ td.han { font-size: 20px; }
 .sent .zh b { color: var(--s2); font-weight: 600; }
 .sent .py { font-size: 14px; color: var(--text2); }
 .reader.nopin .py { display: none; }
+.sent .tr { font-size: 14px; color: var(--text2); font-style: italic; margin-top: 2px; }
+.reader.notr .tr { display: none; }
 .extra { font-size: 15px; line-height: 1.6; }
 .vocab td.han { cursor: pointer; }
 /* início */
@@ -158,7 +160,7 @@ td.han { font-size: 20px; }
     <div class="tiles" id="homeTiles"></div>
 
     <div class="features">
-      <button class="feat" data-go="texts"><span class="ic">📖</span><span><span class="t">Textos</span><span class="d">Os capítulos da história com pinyin linha a linha. Clique numa frase para ouvir, ou toque o capítulo inteiro.</span></span></button>
+      <button class="feat" data-go="texts"><span class="ic">📖</span><span><span class="t">Textos</span><span class="d">Os capítulos da história com pinyin e tradução linha a linha. Clique numa frase para ouvir, ou toque o capítulo inteiro.</span></span></button>
       <button class="feat" data-go="practice"><span class="ic">🧩</span><span><span class="t">Praticar</span><span class="d">Ligue caracteres a significados ou ao pinyin. Uma palavra fica dominada quando você acerta 3 vezes seguidas.</span></span></button>
       <button class="feat" data-go="progress"><span class="ic">📈</span><span><span class="t">Progresso</span><span class="d">Veja quantas palavras e caracteres você já viu e quantos domina, dia após dia.</span></span></button>
       <button class="feat" data-go="words"><span class="ic">🔤</span><span><span class="t">Palavras</span><span class="d">Todo o vocabulário, com busca, filtros e pronúncia de cada palavra.</span></span></button>
@@ -198,6 +200,7 @@ td.han { font-size: 20px; }
       <div class="controls"><select id="textSel"></select></div>
       <div class="reader-bar">
         <button class="btn on" id="pinBtn">Pinyin: ligado</button>
+        <button class="btn on" id="trBtn">Tradução: ligada</button>
         <button class="btn primary" id="playBtn">▶ Tocar áudio</button>
         <button class="btn" id="stopBtn">⏹ Parar</button>
         <select id="rate"><option value="0.6">Velocidade lenta</option><option value="0.8" selected>Velocidade média</option><option value="1">Velocidade normal</option></select>
@@ -481,7 +484,7 @@ function renderProgress() {
 function toggleRead(id) { if (S.textsRead[id]) delete S.textsRead[id]; else S.textsRead[id] = today(); save(); fillPools(); renderText(); }
 
 /* ---------- textos ---------- */
-let PIN = true, PLAY = null;
+let PIN = true, PLAY = null, TR = localStorage.getItem('xs_tr') !== '0';
 function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 const mdInline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
 function curText() { return TEXTS.find(t => t.id === document.getElementById('textSel').value) || TEXTS[0]; }
@@ -490,8 +493,9 @@ function renderText() {
   const t = curText(); if (!t) { document.getElementById('reader').innerHTML = '<p>Nenhum texto ainda.</p>'; return; }
   let n = 0;
   document.getElementById('reader').innerHTML = `<h2 class="ttl">${esc(t.title)}</h2><div class="small">${mdInline(t.sub)}</div>` +
-    t.sections.map(sec => `<h3 class="sec">${esc(sec.heading)}</h3>` + sec.lines.map(l => `<div class="sent" data-n="${n++}"><div class="zh">${mdInline(l.h)}</div><div class="py">${esc(l.p)}</div></div>`).join('')).join('');
+    t.sections.map(sec => `<h3 class="sec">${esc(sec.heading)}</h3>` + sec.lines.map(l => `<div class="sent" data-n="${n++}"><div class="zh">${mdInline(l.h)}</div><div class="py">${esc(l.p)}</div>${l.t ? `<div class="tr">${mdInline(l.t)}</div>` : ''}</div>`).join('')).join('');
   document.getElementById('reader').classList.toggle('nopin', !PIN);
+  document.getElementById('reader').classList.toggle('notr', !TR);
   document.querySelectorAll('.sent').forEach(el => el.onclick = () => playFrom(+el.dataset.n, true));
   document.getElementById('vocabTable').innerHTML = t.words.map(h => { const w = BY[h];
     return `<tr><td><input type="checkbox" data-h="${h}" ${inPractice(w) ? 'checked' : ''}></td><td class="han" data-say="${h}">${h} 🔊</td><td>${w.p}</td><td>${w.m}</td></tr>`; }).join('');
@@ -550,6 +554,9 @@ document.getElementById('playBtn').onclick = () => {
 };
 document.getElementById('stopBtn').onclick = stopAudio;
 document.getElementById('rate').onchange = e => { AUD.playbackRate = AUD.defaultPlaybackRate = mp3Rate(+e.target.value); };
+function setTr() { const b = document.getElementById('trBtn'); b.textContent = 'Tradução: ' + (TR ? 'ligada' : 'desligada'); b.classList.toggle('on', TR); document.getElementById('reader').classList.toggle('notr', !TR); }
+document.getElementById('trBtn').onclick = () => { TR = !TR; localStorage.setItem('xs_tr', TR ? '1' : '0'); setTr(); };
+setTr();
 document.getElementById('pinBtn').onclick = () => { PIN = !PIN; const b = document.getElementById('pinBtn'); b.textContent = 'Pinyin: ' + (PIN ? 'ligado' : 'desligado'); b.classList.toggle('on', PIN); document.getElementById('reader').classList.toggle('nopin', !PIN); };
 document.getElementById('textSel').onchange = () => { stopAudio(); renderText(); };
 document.getElementById('allOn').onclick = () => { curText().words.forEach(h => S.practice[h] = true); save(); renderText(); };
