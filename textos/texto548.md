@@ -9,33 +9,41 @@
 
 十月，一份教育**刊物**来学校采访。文章**涵盖**了学校的方方面面，题目是「冷和热的**互补**」。
 Shí yuè, yí fèn jiàoyù kānwù lái xuéxiào cǎifǎng. Wénzhāng hángàile xuéxiào de fāngfāng-miànmiàn, tímù shì "Lěng hé rè de hùbǔ".
+> Em outubro, uma revista de educação veio entrevistar a escola. O artigo abrangia todos os aspectos da escola, com o título “A complementaridade entre o frio e o quente”.
 
 可是有的热光班的家长不高兴，觉得学校把钱都给了冷光班，自己的孩子被**冷落**了。冷心说：「我们要多和家长说话。」
 Kěshì yǒu de règuāngbān de jiāzhǎng bù gāoxìng, juéde xuéxiào bǎ qián dōu gěile lěngguāngbān, zìjǐ de háizi bèi lěngluò le. Lěng Xīn shuō: "Wǒmen yào duō hé jiāzhǎng shuōhuà."
+> Mas alguns pais da turma de luz quente não gostaram; achavam que a escola dava todo o dinheiro à turma de luz fria e que os filhos deles estavam sendo deixados de lado. Leng Xin disse: “Precisamos conversar mais com os pais.”
 
 ## 二
 
 院长从牢里寄来了饮水站的设计，用**风力**发电，很省钱。可是买东西的时候，一个卖材料的老板偷偷给学校管钱的老师**回扣**。
 Yuànzhǎng cóng láo lǐ jìláile yǐnshuǐzhàn de shèjì, yòng fēnglì fādiàn, hěn shěng qián. Kěshì mǎi dōngxi de shíhou, yí ge mài cáiliào de lǎobǎn tōutōu gěi xuéxiào guǎn qián de lǎoshī huíkòu.
+> O reitor mandou da prisão o projeto do bebedouro, com energia eólica, muito econômico. Mas na hora da compra, um fornecedor de material deu propina escondido ao professor que cuidava do dinheiro da escola.
 
 林风知道以后，**执意**要把钱退回去，还换了一个老板。他说：「学校教孩子**品德**，自己先要**端正**。」
 Lín Fēng zhīdào yǐhòu, zhíyì yào bǎ qián tuì huíqu, hái huànle yí ge lǎobǎn. Tā shuō: "Xuéxiào jiāo háizi pǐndé, zìjǐ xiān yào duānzhèng."
+> Quando Lin Feng soube, insistiu em devolver o dinheiro e trocou de fornecedor. Ele disse: “A escola ensina caráter às crianças; ela mesma precisa ser correta primeiro.”
 
 ## 三
 
 十月底，学校开了运动会，热光班和冷光班一起**赛跑**。林光很**机灵**，她跑到一半，拉起了一个摔倒的冷光班孩子，两个人一起跑到了最后。
 Shí yuè dǐ, xuéxiào kāile yùndònghuì, règuāngbān hé lěngguāngbān yìqǐ sàipǎo. Lín Guāng hěn jīling, tā pǎodào yíbàn, lāqǐle yí ge shuāidǎo de lěngguāngbān háizi, liǎng ge rén yìqǐ pǎodàole zuìhòu.
+> No fim de outubro, a escola fez sua olimpíada, e as turmas de luz quente e de luz fria correram juntas. Lin Guang, muito esperta, no meio da corrida levantou uma criança da turma de luz fria que tinha caído, e as duas correram juntas até o fim.
 
 家长们看见了，都不说话了。
 Jiāzhǎngmen kànjiàn le, dōu bù shuōhuà le.
+> Os pais viram e ficaram todos calados.
 
 ## 四
 
 星期天，司令带着几个**官兵**，和林风一家去看公将军的**墓碑**。大家放了一挂**鞭炮**，在碑前放了一**坛**酒。
 Xīngqītiān, sīlìng dàizhe jǐ ge guānbīng, hé Lín Fēng yì jiā qù kàn Gōng jiāngjūn de mùbēi. Dàjiā fàngle yí guà biānpào, zài bēi qián fàngle yì tán jiǔ.
+> No domingo, o comandante, com alguns oficiais e soldados, foi com a família de Lin Feng visitar o túmulo do general Gong. Soltaram uma fieira de bombinhas e deixaram uma jarra de bebida diante da lápide.
 
 司令说：「我爸爸要是能看见今天的学校，一定很高兴。」林风站在山上，**领略**着秋天的风景，心里很平静。
 Sīlìng shuō: "Wǒ bàba yàoshi néng kànjiàn jīntiān de xuéxiào, yídìng hěn gāoxìng." Lín Fēng zhàn zài shān shang, lǐnglüèzhe qiūtiān de fēngjǐng, xīn lǐ hěn píngjìng.
+> O comandante disse: “Se meu pai pudesse ver a escola de hoje, com certeza ficaria muito feliz.” Lin Feng, de pé na montanha, apreciava a paisagem de outono, com o coração em paz.
 
 ## 生词 · Glossário (palavras novas)
 
