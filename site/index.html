@@ -257,7 +257,7 @@ td.han { font-size: 20px; }
 <div class="tip" id="tip"></div>
 
 <script src="config.js"></script>
-<script src="words.js?v=6894deaa"></script>
+<script src="words.js?v=5c6b0d86"></script>
 <script src="audio/audio.js"></script>
 <script>
 const KEY = 'xuezhongwen-v1';
@@ -470,6 +470,7 @@ function say(text) {
 document.getElementById('showPin').onchange = () => G && draw();
 
 /* ---------- progresso ---------- */
+const PRE = { w: 400, c: 275 }; // o que o aluno já domina ao começar o curso
 function renderProgress() {
   snapshot();
   const c = counts();
@@ -477,7 +478,12 @@ function renderProgress() {
     ['Palavras expostas', c.ew, 's1'], ['Palavras dominadas', c.mw, 's2'],
     ['Caracteres expostos', c.ec, 's1'], ['Caracteres dominados', c.mc, 's2']
   ].map(([l, v, s]) => `<div class="stat"><div class="v">${v}</div><div class="l"><span class="sw" style="background:var(--${s})"></span>${l}</div></div>`).join('');
-  const hist = Object.entries(S.history).sort(([a], [b]) => a.localeCompare(b));
+  const hist = Object.entries(S.history).sort(([a], [b]) => a.localeCompare(b)).map(([d, v]) => [d, { ...v }]);
+  // pré-requisito do curso: no primeiro ponto, 400 palavras e 275 caracteres já dominados
+  if (hist.length === 1) hist.unshift([hist[0][0], { ...hist[0][1] }]);
+  if (hist.length) { const f = hist[0][1];
+    f.mw = Math.max(f.mw || 0, PRE.w); f.ew = Math.max(f.ew || 0, f.mw);
+    f.mc = Math.max(f.mc || 0, PRE.c); f.ec = Math.max(f.ec || 0, f.mc); }
   lineChart('chartWords', 'Palavras', hist.map(([d, v]) => ({ d, a: v.ew, b: v.mw })));
   lineChart('chartChars', 'Caracteres', hist.map(([d, v]) => ({ d, a: v.ec, b: v.mc })));
 }
