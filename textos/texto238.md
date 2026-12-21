@@ -13,7 +13,7 @@ Sān tiān yǐhòu, Táohuā Cūn de hé shuǐ shàngle àn, hé de liǎng'àn d
 
 白校长在学院门口贴了一张**启事**：「请愿意去**灾区**帮忙的弟子来报名。」
 Bái xiàozhǎng zài xuéyuàn ménkǒu tiēle yì zhāng qǐshì: "Qǐng yuànyì qù zāiqū bāngmáng de dìzǐ lái bàomíng."
-> A diretora Bai pôs um aviso no portão da academia: "Discípulos dispostos a ajudar na área do desastre, inscrevam-se."
+> O diretor Bai pôs um aviso no portão da academia: "Discípulos dispostos a ajudar na área do desastre, inscrevam-se."
 
 一个上午，就有六十多个学生报了名。
 Yí ge shàngwǔ, jiù yǒu liùshí duō ge xuésheng bàole míng.

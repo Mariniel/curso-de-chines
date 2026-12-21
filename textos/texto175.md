@@ -17,7 +17,7 @@ Xuéyuàn de qīzhōng kǎoshì, yǒu yíbàn de xuésheng lián zuì jiǎndān 
 
 白校长决定，**下个月**每个星期多加四个**学时**，专门练心。
 Bái xiàozhǎng juédìng, xià ge yuè měi ge xīngqī duō jiā sì ge xuéshí, zhuānmén liàn xīn.
-> A diretora Bai decidiu que, no mês seguinte, haveria quatro horas-aula a mais por semana, só para treinar o coração.
+> O diretor Bai decidiu que, no mês seguinte, haveria quatro horas-aula a mais por semana, só para treinar o coração.
 
 ## 二
 

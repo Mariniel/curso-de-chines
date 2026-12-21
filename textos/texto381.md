@@ -23,7 +23,7 @@ Yǒu de bìngrén yǒu yìdiǎn kǒnghuāng, yǐwéi dēng huài le. Yīshēngme
 
 同一时间，学校里的星石也亮了。白校长说：「这块石头好像**复活**了一样。」
 Tóng yì shíjiān, xuéxiào lǐ de xīng shí yě liàng le. Bái xiàozhǎng shuō: "Zhè kuài shítou hǎoxiàng fùhuóle yíyàng."
-> Ao mesmo tempo, a Pedra Estelar da escola também brilhou. A diretora Bai disse: "Parece que esta pedra ressuscitou."
+> Ao mesmo tempo, a Pedra Estelar da escola também brilhou. O diretor Bai disse: "Parece que esta pedra ressuscitou."
 
 ## 三
 

@@ -9,7 +9,7 @@
 
 十一月，白校长发现，学校的学生开始**流失**。很多家长说，他们找到了一个更好的「光学校」，在城里一个**高雅**的大酒店里上课。
 Shíyī yuè, Bái xiàozhǎng fāxiàn, xuéxiào de xuésheng kāishǐ liúshī. Hěn duō jiāzhǎng shuō, tāmen zhǎodàole yí ge gèng hǎo de "guāng xuéxiào", zài chéng lǐ yí ge gāoyǎ de dà jiǔdiàn lǐ shàngkè.
-> Em novembro, a diretora Bai percebeu que a escola começava a perder alunos. Muitos pais disseram que tinham encontrado uma “Escola da Luz” melhor, com aulas num hotel grande e elegante da cidade.
+> Em novembro, o diretor Bai percebeu que a escola começava a perder alunos. Muitos pais disseram que tinham encontrado uma “Escola da Luz” melhor, com aulas num hotel grande e elegante da cidade.
 
 那个学校的广告写着：「**敬请**家长带孩子来，三个月学会**驾驭**光。」上面还有林风的照片。
 Nàge xuéxiào de guǎnggào xiězhe: "Jìngqǐng jiāzhǎng dài háizi lái, sān ge yuè xuéhuì jiàyù guāng." Shàngmian hái yǒu Lín Fēng de zhàopiàn.

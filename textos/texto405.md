@@ -19,7 +19,7 @@ Qìngdiǎn shang yǒu yí ge shālóng, dàjiā tǎolùn guāng de nèihán. Qǐ
 
 白校长说：「这些年，国家**日益**地**富裕**，**境内**的光的学校也越来越多。可是我们最骄傲的，是我们**造就**了很多好人。」
 Bái xiàozhǎng shuō: "Zhèxiē nián, guójiā rìyì de fùyù, jìngnèi de guāng de xuéxiào yě yuè lái yuè duō. Kěshì wǒmen zuì jiāo'ào de, shì wǒmen zàojiùle hěn duō hǎorén."
-> A diretora Bai disse: "Nesses anos, o país foi ficando cada vez mais próspero, e as escolas de luz no país também aumentaram. Mas do que mais nos orgulhamos é de termos formado muitas pessoas boas."
+> O diretor Bai disse: "Nesses anos, o país foi ficando cada vez mais próspero, e as escolas de luz no país também aumentaram. Mas do que mais nos orgulhamos é de termos formado muitas pessoas boas."
 
 ## 三
 

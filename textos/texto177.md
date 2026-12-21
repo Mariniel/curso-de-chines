@@ -47,7 +47,7 @@ Lín Fēng shuō: "Tāmen bù shǎ. Tāmen zhǐshì méiyǒu yìshi dào, guāng
 
 白校长开会，说要马上**执行**一个新计划：每个周末，学院请所有的孩子来，免费练光，让他们**享受**用光的快乐。
 Bái xiàozhǎng kāi huì, shuō yào mǎshàng zhíxíng yí ge xīn jìhuà: měi ge zhōumò, xuéyuàn qǐng suǒyǒu de háizi lái, miǎnfèi liàn guāng, ràng tāmen xiǎngshòu yòng guāng de kuàilè.
-> A diretora Bai fez uma reunião e disse que iam pôr em prática imediatamente um plano novo: todo fim de semana, a academia convidaria todas as crianças para treinar a luz de graça, para que sentissem a alegria de usar a luz.
+> O diretor Bai fez uma reunião e disse que iam pôr em prática imediatamente um plano novo: todo fim de semana, a academia convidaria todas as crianças para treinar a luz de graça, para que sentissem a alegria de usar a luz.
 
 这时，小安跑了进来：「我查到了！天光公司最大的**客户**，是一个外国**女性**，她姓黑。」
 Zhè shí, Xiǎo'ān pǎo le jìnlai: "Wǒ chá dào le! Tiānguāng Gōngsī zuì dà de kèhù, shì yí ge wàiguó nǚxìng, tā xìng Hēi."

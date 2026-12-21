@@ -9,7 +9,7 @@
 
 十一月，学院成了新政策的**试点**学校。白校长请公将军来学院**讲课**。
 Shíyī yuè, xuéyuàn chéngle xīn zhèngcè de shìdiǎn xuéxiào. Bái xiàozhǎng qǐng Gōng jiāngjūn lái xuéyuàn jiǎngkè.
-> Em novembro, a academia virou escola-piloto da nova política. A diretora Bai convidou o general Gong para dar uma palestra na academia.
+> Em novembro, a academia virou escola-piloto da nova política. O diretor Bai convidou o general Gong para dar uma palestra na academia.
 
 将军是坐海军的**军舰**来的。他说：「我**岁数**大了，坐车太累，坐船**更是**舒服。」
 Jiāngjūn shì zuò hǎijūn de jūnjiàn lái de. Tā shuō: "Wǒ suìshu dà le, zuò chē tài lèi, zuò chuán gèng shì shūfu."

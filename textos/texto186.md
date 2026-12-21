@@ -51,7 +51,7 @@ Wǎnshang shì Lěng Xīn de shēngrì. Dàjiā gěi tā mǎi le yí ge dà dàn
 
 市里给了米米一个**奖励**，说她救了全城的孩子。白校长**鼓励**她说：「你的光很特别，以后要好好用它。」
 Shì lǐ gěi le Mǐmi yí ge jiǎnglì, shuō tā jiù le quán chéng de háizi. Bái xiàozhǎng gǔlì tā shuō: "Nǐ de guāng hěn tèbié, yǐhòu yào hǎohǎo yòng tā."
-> A cidade deu um prêmio a Mimi, dizendo que ela salvou as crianças da cidade inteira. A diretora Bai a encorajou: "A sua luz é muito especial; daqui para frente, use-a bem."
+> A cidade deu um prêmio a Mimi, dizendo que ela salvou as crianças da cidade inteira. O diretor Bai a encorajou: "A sua luz é muito especial; daqui para frente, use-a bem."
 
 ## 生词 · Glossário (palavras novas)
 

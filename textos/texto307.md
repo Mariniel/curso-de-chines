@@ -19,7 +19,7 @@ Búliào, zǎoshang xiàle dà xuě, hěn duō huǒchē dōu wǎn le. Yǒu de r�
 
 典礼开始了。白校长把一块玉交给林风：「从今天起，你就是青云宗的宗主。」
 Diǎnlǐ kāishǐ le. Bái xiàozhǎng bǎ yí kuài yù jiāo gěi Lín Fēng: "Cóng jīntiān qǐ, nǐ jiù shì Qīngyún Zōng de zōngzhǔ."
-> A cerimônia começou. A diretora Bai entregou a Lin Feng uma peça de jade: "A partir de hoje, você é o líder da Seita Qingyun."
+> A cerimônia começou. O diretor Bai entregou a Lin Feng uma peça de jade: "A partir de hoje, você é o líder da Seita Qingyun."
 
 白羊宗的宗主也来了，说：「以后，白羊宗就是青云宗的一部分了。」**沿海**和北方的宗派也都派人来了。
 Báiyáng Zōng de zōngzhǔ yě lái le, shuō: "Yǐhòu, Báiyáng Zōng jiù shì Qīngyún Zōng de yí bùfen le." Yánhǎi hé běifāng de zōngpài yě dōu pài rén lái le.

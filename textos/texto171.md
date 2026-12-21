@@ -13,7 +13,7 @@ Jǐ tiān yǐhòu, xuéyuàn shōudào le yì fēng tōngzhīshū. Tiānguāng G
 
 白校长**再三**考虑，最后让林风和小安一起去。小安现在是一个很好的翻译，对中文的**语法**比很多中国人还清楚。
 Bái xiàozhǎng zàisān kǎolǜ, zuìhòu ràng Lín Fēng hé Xiǎo'ān yìqǐ qù. Xiǎo'ān xiànzài shì yí ge hěn hǎo de fānyì, duì Zhōngwén de yǔfǎ bǐ hěn duō Zhōngguó rén hái qīngchu.
-> A diretora Bai pensou muito e, por fim, mandou Lin Feng e Xiao'an juntos. Xiao'an agora é uma ótima tradutora e conhece a gramática chinesa melhor que muitos chineses.
+> O diretor Bai pensou muito e, por fim, mandou Lin Feng e Xiao'an juntos. Xiao'an agora é uma ótima tradutora e conhece a gramática chinesa melhor que muitos chineses.
 
 ## 二
 

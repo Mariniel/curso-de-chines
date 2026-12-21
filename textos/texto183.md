@@ -47,7 +47,7 @@ Lín Fēng shuō: "Nǐ érzi zuì xūyào de, bú shì quán shìjiè zuì hǎo 
 
 第二天，那个男人带着儿子来学院练光。白校长很**欣赏**林风的做法。她说：「你已经有了一个宗主的**高度**。」
 Dì-èr tiān, nàge nánrén dàizhe érzi lái xuéyuàn liàn guāng. Bái xiàozhǎng hěn xīnshǎng Lín Fēng de zuòfǎ. Tā shuō: "Nǐ yǐjīng yǒu le yí ge zōngzhǔ de gāodù."
-> No dia seguinte, aquele homem trouxe o filho para treinar a luz na academia. A diretora Bai admirou muito a atitude de Lin Feng. Ela disse: "Você já está à altura de um líder de seita."
+> No dia seguinte, aquele homem trouxe o filho para treinar a luz na academia. O diretor Bai admirou muito a atitude de Lin Feng. Ela disse: "Você já está à altura de um líder de seita."
 
 ## 生词 · Glossário (palavras novas)
 

@@ -13,7 +13,7 @@ Lín Fēng xiànzài shì xuéyuàn de lǎoshī le. Dì-yī tiān shàng kè, t�
 
 学生们大多是十二三岁的孩子。白校长说，学院今年的**方针**是：「先学做人，再学用光。」
 Xuéshengmen dàduō shì shí'èr-sān suì de háizi. Bái xiàozhǎng shuō, xuéyuàn jīnnián de fāngzhēn shì: "Xiān xué zuò rén, zài xué yòng guāng."
-> A maioria dos alunos são crianças de doze ou treze anos. A diretora Bai disse que a diretriz da academia neste ano é: "Primeiro aprender a ser gente, depois aprender a usar a luz."
+> A maioria dos alunos são crianças de doze ou treze anos. O diretor Bai disse que a diretriz da academia neste ano é: "Primeiro aprender a ser gente, depois aprender a usar a luz."
 
 ## 二
 

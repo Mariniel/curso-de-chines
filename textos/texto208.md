@@ -9,7 +9,7 @@
 
 电影开始拍了。这部电影**围绕**着四块石头和青云宗的历史。金海的公司愿意**资助**所有的钱，白校长在合同上**签字**的时候，笑得很开心。
 Diànyǐng kāishǐ pāi le. Zhè bù diànyǐng wéiràozhe sì kuài shítou hé Qīngyún Zōng de lìshǐ. Jīn Hǎi de gōngsī yuànyì zīzhù suǒyǒu de qián, Bái xiàozhǎng zài hétong shang qiānzì de shíhou, xiào de hěn kāixīn.
-> As filmagens começaram. O filme gira em torno das quatro pedras e da história da Seita Qingyun. A empresa de Jin Hai se dispôs a financiar tudo, e a diretora Bai sorria feliz ao assinar o contrato.
+> As filmagens começaram. O filme gira em torno das quatro pedras e da história da Seita Qingyun. A empresa de Jin Hai se dispôs a financiar tudo, e o diretor Bai sorria feliz ao assinar o contrato.
 
 摄影师每天都在学院里拍。孩子们很喜欢他，一下课就把他**包围**起来，要看照片。
 Shèyǐngshī měi tiān dōu zài xuéyuàn lǐ pāi. Háizimen hěn xǐhuan tā, yí xià kè jiù bǎ tā bāowéi qilai, yào kàn zhàopiàn.

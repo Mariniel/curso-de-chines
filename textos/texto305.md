@@ -9,7 +9,7 @@
 
 一月，学院的**梅花**开了。白校长说：「春节那天，我们要办一个**宏大**的典礼，让林风当宗主。」
 Yī yuè, xuéyuàn de méihuā kāi le. Bái xiàozhǎng shuō: "Chūnjié nà tiān, wǒmen yào bàn yí ge hóngdà de diǎnlǐ, ràng Lín Fēng dāng zōngzhǔ."
-> Em janeiro, as ameixeiras da academia floresceram. A diretora Bai disse: "No dia do Ano-Novo Chinês, vamos fazer uma grande cerimônia para Lin Feng se tornar líder da seita."
+> Em janeiro, as ameixeiras da academia floresceram. O diretor Bai disse: "No dia do Ano-Novo Chinês, vamos fazer uma grande cerimônia para Lin Feng se tornar líder da seita."
 
 这是学院**首次**在**节假日**办这么大的典礼。
 Zhè shì xuéyuàn shǒucì zài jiéjiàrì bàn zhème dà de diǎnlǐ.

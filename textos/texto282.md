@@ -23,11 +23,11 @@ Xiǎoxīng zài xué fǎlǜ, tā shuō: "Měi ge háizi dōu yǒu xuéxí de qu�
 
 白校长有一个**心愿**：去山上的一座老**寺**看看。书上说，第一位宗主年轻的时候，**便是**在那里学习的。
 Bái xiàozhǎng yǒu yí ge xīnyuàn: qù shān shang de yí zuò lǎo sì kànkan. Shū shang shuō, dì-yī wèi zōngzhǔ niánqīng de shíhou, biàn shì zài nàli xuéxí de.
-> A diretora Bai tinha um desejo: visitar um templo antigo na montanha. Os livros diziam que o primeiro líder da seita tinha estudado lá quando jovem.
+> O diretor Bai tinha um desejo: visitar um templo antigo na montanha. Os livros diziam que o primeiro líder da seita tinha estudado lá quando jovem.
 
 林风和夜风陪他去。山路很长，林风说：「我们走慢一点儿，**要不然**您会累。」白校长说：「**不至于**，我还走得动。」
 Lín Fēng hé Yè Fēng péi tā qù. Shān lù hěn cháng, Lín Fēng shuō: "Wǒmen zǒu màn yìdiǎnr, yàobùrán nín huì lèi." Bái xiàozhǎng shuō: "Bú zhìyú, wǒ hái zǒu de dòng."
-> Lin Feng e Ye Feng foram com ela. A trilha era longa, e Lin Feng disse: "Vamos mais devagar, senão a senhora vai se cansar." A diretora Bai disse: "Não chega a tanto; ainda consigo andar."
+> Lin Feng e Ye Feng foram com ele. A trilha era longa, e Lin Feng disse: "Vamos mais devagar, senão o senhor vai se cansar." O diretor Bai disse: "Não chega a tanto; ainda consigo andar."
 
 ## 三
 
@@ -47,7 +47,7 @@ Zhōngwǔ, lǎo héshang qǐng tāmen chī miàn, miàn lǐ fàngle hěn duō c�
 
 白校长说：「我跟你们相**识**这么多年，**往后**，学院就交给你们了。」
 Bái xiàozhǎng shuō: "Wǒ gēn nǐmen xiāngshí zhème duō nián, wǎnghòu, xuéyuàn jiù jiāo gěi nǐmen le."
-> A diretora Bai disse: "Conheço vocês há tantos anos; daqui em diante, a academia fica nas mãos de vocês."
+> O diretor Bai disse: "Conheço vocês há tantos anos; daqui em diante, a academia fica nas mãos de vocês."
 
 下山的时候，林风发现，**处处**都有小小的白花。
 Xià shān de shíhou, Lín Fēng fāxiàn, chùchù dōu yǒu xiǎoxiǎo de bái huā.

@@ -43,7 +43,7 @@ Yè Fēng kànle xìn, shēnshēn de dīxiàle tóu.
 
 白校长请夜风来学院**办公**，跟林风做**搭档**，一起教光。
 Bái xiàozhǎng qǐng Yè Fēng lái xuéyuàn bàngōng, gēn Lín Fēng zuò dādàng, yìqǐ jiāo guāng.
-> A diretora Bai convidou Ye Feng para trabalhar na academia, fazendo dupla com Lin Feng para ensinarem a luz juntos.
+> O diretor Bai convidou Ye Feng para trabalhar na academia, fazendo dupla com Lin Feng para ensinarem a luz juntos.
 
 第一节课，两个人一起发光。白色的光在教室里**旋转**，学生们都看呆了。
 Dì-yī jié kè, liǎng ge rén yìqǐ fāguāng. Báisè de guāng zài jiàoshì lǐ xuánzhuǎn, xuéshengmen dōu kàn dāi le.

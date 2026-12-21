@@ -47,7 +47,7 @@ Dàjiā zǒngsuàn kěyǐ xiūxi le. Tāmen zhù jìn le chéng lǐ de yì jiā 
 
 白校长打来电话：「这是青云宗最**光荣**的一天。林风，你的**眼光**比我们都远。」
 Bái xiàozhǎng dǎ lái diànhuà: "Zhè shì Qīngyún Zōng zuì guāngróng de yì tiān. Lín Fēng, nǐ de yǎnguāng bǐ wǒmen dōu yuǎn."
-> A diretora Bai telefonou: "Este é o dia mais glorioso da Seita Qingyun. Lin Feng, a sua visão vai mais longe que a de todos nós."
+> O diretor Bai telefonou: "Este é o dia mais glorioso da Seita Qingyun. Lin Feng, a sua visão vai mais longe que a de todos nós."
 
 冷心把那朵从山下带来的小白花，放在了林风的手里。「这是我们的**象征**：再黑的地方，也会开花。」
 Lěng Xīn bǎ nà duǒ cóng shān xià dài lái de xiǎo bái huā, fàng zài le Lín Fēng de shǒu lǐ. "Zhè shì wǒmen de xiàngzhēng: zài hēi de dìfang, yě huì kāihuā."

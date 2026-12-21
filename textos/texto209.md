@@ -41,7 +41,7 @@ Nàge dǎjià de nán háizi tīng le, zhuǎnxiàng Mǐmi, hóngzhe liǎn shuō:
 
 白校长宣布：下个月，学院要开一个**典礼**，林风将正式成为青云宗的少宗主。米米会当他的**助手**。
 Bái xiàozhǎng xuānbù: xià ge yuè, xuéyuàn yào kāi yí ge diǎnlǐ, Lín Fēng jiāng zhèngshì chéngwéi Qīngyún Zōng de shào zōngzhǔ. Mǐmi huì dāng tā de zhùshǒu.
-> A diretora Bai anunciou: no mês seguinte, a academia faria uma cerimônia, e Lin Feng se tornaria oficialmente o jovem líder da Seita Qingyun. Mimi seria a assistente dele.
+> O diretor Bai anunciou: no mês seguinte, a academia faria uma cerimônia, e Lin Feng se tornaria oficialmente o jovem líder da Seita Qingyun. Mimi seria a assistente dele.
 
 ## 四
 

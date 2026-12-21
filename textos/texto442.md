@@ -29,7 +29,7 @@ Kěshì tā shuōzhe shuōzhe, jiù zuò zài le dìshang. Tā huànyǒu yì zh�
 
 林风说：「师父赶你走以后，每年都给你写信。你知道吗？」他**接通**了白校长的电话。白校长说，那些信都在学校，一封都没有寄出去，因为不知道地址。
 Lín Fēng shuō: "Shīfu gǎn nǐ zǒu yǐhòu, měi nián dōu gěi nǐ xiě xìn. Nǐ zhīdao ma?" Tā jiētōngle Bái xiàozhǎng de diànhuà. Bái xiàozhǎng shuō, nàxiē xìn dōu zài xuéxiào, yì fēng dōu méiyǒu jì chūqu, yīnwèi bù zhīdao dìzhǐ.
-> Lin Feng disse: "Depois que o mestre te expulsou, ele te escreveu uma carta por ano. Sabia?" Ele ligou para a diretora Bai. A diretora Bai disse que todas aquelas cartas estavam na escola, nenhuma foi enviada, porque não sabiam o endereço.
+> Lin Feng disse: "Depois que o mestre te expulsou, ele te escreveu uma carta por ano. Sabia?" Ele ligou para o diretor Bai. O diretor Bai disse que todas aquelas cartas estavam na escola, nenhuma foi enviada, porque não sabiam o endereço.
 
 严正哭了。他**带头**走向了监察部门的车。他的计划**侵害**了很多孩子，他要**还原**所有的真相。
 Yán Zhèng kū le. Tā dàitóu zǒuxiàngle jiānchá bùmén de chē. Tā de jìhuà qīnhàile hěn duō háizi, tā yào huányuán suǒyǒu de zhēnxiàng.

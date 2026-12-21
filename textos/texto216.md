@@ -33,7 +33,7 @@ Lěng Xīn gēnsuí zài tā hòumiàn, gàosu dàjiā: "Zuótiān wǎnshang, y�
 
 米米摇了三次铃，洒了清水。白校长问林风：「你准备好了吗？」
 Mǐmi yáo le sān cì líng, sǎ le qīng shuǐ. Bái xiàozhǎng wèn Lín Fēng: "Nǐ zhǔnbèi hǎo le ma?"
-> Mimi tocou o sino três vezes e espalhou a água limpa. A diretora Bai perguntou a Lin Feng: "Está pronto?"
+> Mimi tocou o sino três vezes e espalhou a água limpa. O diretor Bai perguntou a Lin Feng: "Está pronto?"
 
 林风想了想，给了一个**答复**：「我准备好了。可是我想先改一个**机制**：以后，学院不再把学生按光的强弱**分类**。每个人的光都不一样，都很重要。」
 Lín Fēng xiǎng le xiǎng, gěi le yí ge dáfù: "Wǒ zhǔnbèi hǎo le. Kěshì wǒ xiǎng xiān gǎi yí ge jīzhì: yǐhòu, xuéyuàn bú zài bǎ xuésheng àn guāng de qiáng ruò fēnlèi. Měi ge rén de guāng dōu bù yíyàng, dōu hěn zhòngyào."

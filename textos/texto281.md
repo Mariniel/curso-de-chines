@@ -33,11 +33,11 @@ Xiǎo Fāng shuō: "Wǒ zuòle yí ge xiǎo jīqì, kěyǐ jiāncè měiróng y�
 
 下午，林风去学院的**图书**馆。白校长正在看一本**古典**的书，书上有一张画：一辆**马车**，车上有一块发光的石头。
 Xiàwǔ, Lín Fēng qù xuéyuàn de túshūguǎn. Bái xiàozhǎng zhèngzài kàn yì běn gǔdiǎn de shū, shū shang yǒu yì zhāng huà: yí liàng mǎchē, chē shang yǒu yí kuài fāguāng de shítou.
-> À tarde, Lin Feng foi à biblioteca da academia. A diretora Bai estava lendo um livro clássico, com uma ilustração: uma carruagem levando uma pedra que brilhava.
+> À tarde, Lin Feng foi à biblioteca da academia. O diretor Bai estava lendo um livro clássico, com uma ilustração: uma carruagem levando uma pedra que brilhava.
 
 白校长说：「我明年就退休了。学院要给我一个**名誉**校长的称号。可是我还有一件事放心不下。」
 Bái xiàozhǎng shuō: "Wǒ míngnián jiù tuìxiū le. Xuéyuàn yào gěi wǒ yí ge míngyù xiàozhǎng de chēnghào. Kěshì wǒ hái yǒu yí jiàn shì fàngxīn bu xià."
-> A diretora Bai disse: "No ano que vem eu me aposento. A academia vai me dar o título de diretora honorária. Mas ainda há uma coisa que me preocupa."
+> O diretor Bai disse: "No ano que vem eu me aposento. A academia vai me dar o título de diretor honorário. Mas ainda há uma coisa que me preocupa."
 
 ## 四
 
@@ -47,7 +47,7 @@ Bái xiàozhǎng shuō: "Wǒ míngnián jiù tuìxiū le. Xuéyuàn yào gěi w�
 
 林风想了很久，说：「我还年轻，很多事都还想**不通**。」白校长笑了：「想不通，才会一直学。」
 Lín Fēng xiǎngle hěn jiǔ, shuō: "Wǒ hái niánqīng, hěn duō shì dōu hái xiǎng bu tōng." Bái xiàozhǎng xiào le: "Xiǎng bu tōng, cái huì yìzhí xué."
-> Lin Feng pensou muito e disse: "Ainda sou jovem; há muita coisa que ainda não entendo." A diretora Bai sorriu: "É justamente por não entender que a gente continua aprendendo."
+> Lin Feng pensou muito e disse: "Ainda sou jovem; há muita coisa que ainda não entendo." O diretor Bai sorriu: "É justamente por não entender que a gente continua aprendendo."
 
 ## 生词 · Glossário (palavras novas)
 

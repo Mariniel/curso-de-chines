@@ -13,7 +13,7 @@ Wáng jīnglǐ qǐngle zhuānjiā lái jiànbié wénjiàn. Wénjiàn shì zhēn
 
 白校长看了照片，脸色变了：「这个人我认识。三十年前，他是我们学校的学生，光很强。可是他用光打同学，被你师父赶出了学校。」
 Bái xiàozhǎng kànle zhàopiàn, liǎnsè biàn le: "Zhège rén wǒ rènshi. Sānshí nián qián, tā shì wǒmen xuéxiào de xuésheng, guāng hěn qiáng. Kěshì tā yòng guāng dǎ tóngxué, bèi nǐ shīfu gǎnchūle xuéxiào."
-> A diretora Bai viu as fotos e mudou de cor: "Eu conheço esse homem. Há trinta anos ele era aluno da nossa escola, com uma luz muito forte. Mas usou a luz para bater nos colegas e foi expulso da escola pelo seu mestre."
+> O diretor Bai viu as fotos e mudou de cor: "Eu conheço esse homem. Há trinta anos ele era aluno da nossa escola, com uma luz muito forte. Mas usou a luz para bater nos colegas e foi expulso da escola pelo seu mestre."
 
 ## 二
 

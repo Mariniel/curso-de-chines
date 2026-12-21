@@ -29,7 +29,7 @@ Tā shuō: "Guò rìzi, bú shì kàn qián, shì kàn rén." Xiǎo Ān de bàba
 
 这个秋天，学校很**繁忙**。新学生多了一倍，老师不够。白校长说：「人多了，压力也多了，可是大家的**士气**很高。」
 Zhège qiūtiān, xuéxiào hěn fánmáng. Xīn xuésheng duōle yí bèi, lǎoshī bú gòu. Bái xiàozhǎng shuō: "Rén duō le, yālì yě duō le, kěshì dàjiā de shìqì hěn gāo."
-> Neste outono, a escola estava muito movimentada. Os alunos novos dobraram e faltavam professores. A diretora Bai disse: “Com mais gente, também há mais pressão, mas o ânimo de todos está muito alto.”
+> Neste outono, a escola estava muito movimentada. Os alunos novos dobraram e faltavam professores. O diretor Bai disse: “Com mais gente, também há mais pressão, mas o ânimo de todos está muito alto.”
 
 高飞每天带三个足球队，可是他一点也不累。小雨说：「他只**听从**一个人的话，就是我。」
 Gāo Fēi měi tiān dài sān ge zúqiúduì, kěshì tā yìdiǎn yě bú lèi. Xiǎoyǔ shuō: "Tā zhǐ tīngcóng yí ge rén de huà, jiù shì wǒ."

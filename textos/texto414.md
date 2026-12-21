@@ -29,7 +29,7 @@ Méiyǒu yí ge rén shuōhuà. Dàjiā dōu bǎ shǒu shùle qǐlai, biǎoshì 
 
 白校长说，师父这些年一直**暗中**拿自己的钱，帮那些**饥饿**的孩子，从来不让别人知道。「他是我们学校的**支柱**。」
 Bái xiàozhǎng shuō, shīfu zhèxiē nián yìzhí ànzhōng ná zìjǐ de qián, bāng nàxiē jī'è de háizi, cónglái bú ràng biérén zhīdao. "Tā shì wǒmen xuéxiào de zhīzhù."
-> A diretora Bai contou que, durante esses anos, o mestre sempre usou escondido o próprio dinheiro para ajudar crianças com fome, sem nunca deixar ninguém saber. "Ele é o pilar da nossa escola."
+> O diretor Bai contou que, durante esses anos, o mestre sempre usou escondido o próprio dinheiro para ajudar crianças com fome, sem nunca deixar ninguém saber. "Ele é o pilar da nossa escola."
 
 师父把一张旧**弓**交给林风：「这是我年轻时用的。弓的**实质**，不是射人，是让心变直。」
 Shīfu bǎ yì zhāng jiù gōng jiāo gěi Lín Fēng: "Zhè shì wǒ niánqīng shí yòng de. Gōng de shízhì, bú shì shè rén, shì ràng xīn biàn zhí."

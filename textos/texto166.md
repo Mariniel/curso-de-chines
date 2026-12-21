@@ -35,7 +35,7 @@ Gāo Fēi shuō: "Wǒ zuótiān kāi chē kǎoshì jígé le! Yǐhòu wǒ kāi c
 
 白校长也来了。她说：「冷心，我一直很**赞赏**你。学医，就是用另一种光帮人。」
 Bái xiàozhǎng yě lái le. Tā shuō: "Lěng Xīn, wǒ yìzhí hěn zànshǎng nǐ. Xué yī, jiù shì yòng lìng yì zhǒng guāng bāng rén."
-> A diretora Bai também veio. Ela disse: "Leng Xin, sempre te admirei. Estudar medicina é ajudar as pessoas com outro tipo de luz."
+> O diretor Bai também veio. Ele disse: "Leng Xin, sempre te admirei. Estudar medicina é ajudar as pessoas com outro tipo de luz."
 
 ## 三
 
