@@ -9,36 +9,45 @@
 
 厨师在警察局作了**陈述**，可是他不知道皇后**确切**住在哪里。
 Chúshī zài jǐngchájú zuòle chénshù, kěshì tā bù zhīdao huánghòu quèqiè zhù zài nǎlǐ.
+> O cozinheiro deu depoimento na delegacia, mas não sabia exatamente onde a Rainha morava.
 
 公将军带来了一个年轻的**军官**。军官说：「皇后以前是一个科学**精英**，后来她做了很多**邪**的实验。她一直对别人**隐瞒**自己的过去。」
 Gōng jiāngjūn dàiláile yí ge niánqīng de jūnguān. Jūnguān shuō: "Huánghòu yǐqián shì yí ge kēxué jīngyīng, hòulái tā zuòle hěn duō xié de shíyàn. Tā yìzhí duì biérén yǐnmán zìjǐ de guòqù."
+> O general Gong trouxe um jovem oficial. O oficial disse: "A Rainha era da elite científica; depois fez muitos experimentos maléficos. Sempre escondeu dos outros o seu passado."
 
 「她小时候住在南方的**海岸**，那里的人都说她很聪明。」
 "Tā xiǎo shíhou zhù zài nánfāng de hǎi'àn, nàlǐ de rén dōu shuō tā hěn cōngming."
+> "Quando pequena, ela morava no litoral sul, e o pessoal de lá dizia que ela era muito inteligente."
 
 ## 二
 
 同一天，城东一家工厂的**工会**打来电话：「最近有一个女人来我们这里，要买很多铜，给的钱特别多。」
 Tóng yì tiān, chéng dōng yì jiā gōngchǎng de gōnghuì dǎlái diànhuà: "Zuìjìn yǒu yí ge nǚrén lái wǒmen zhèlǐ, yào mǎi hěn duō tóng, gěi de qián tèbié duō."
+> No mesmo dia, o sindicato de uma fábrica no leste da cidade telefonou: "Ultimamente uma mulher vem aqui comprar muito cobre e paga muito bem."
 
 林风说：「铜可以做铃。她想做和我们一样的东西，可是用来做坏事。」大家都**赞同**他的看法。
 Lín Fēng shuō: "Tóng kěyǐ zuò líng. Tā xiǎng zuò hé wǒmen yíyàng de dōngxi, kěshì yònglái zuò huàishì." Dàjiā dōu zàntóng tā de kànfǎ.
+> Lin Feng disse: "Com cobre se fazem sinos. Ela quer fazer a mesma coisa que nós, mas para o mal." Todos concordaram com ele.
 
 ## 三
 
 晚上，冷心的**外婆**从南方来了，要参加五月的婚礼。外婆**身子**很小，可是走路很快，一步就**迈**上了楼梯。
 Wǎnshang, Lěng Xīn de wàipó cóng nánfāng lái le, yào cānjiā wǔ yuè de hūnlǐ. Wàipó shēnzi hěn xiǎo, kěshì zǒulù hěn kuài, yí bù jiù màishàngle lóutī.
+> À noite, a avó materna de Leng Xin chegou do sul para o casamento de maio. A avó era miudinha, mas andava muito rápido e subia a escada num pulo.
 
 外婆做了一桌很**地道**的南方菜。她还在每个人的**席**位上放了一个小**垫**子：「坐着舒服。」
 Wàipó zuòle yì zhuō hěn dìdao de nánfāng cài. Tā hái zài měi ge rén de xíwèi shang fàngle yí ge xiǎo diànzi: "Zuòzhe shūfu."
+> A avó fez uma mesa de comida típica do sul, bem autêntica. Ainda pôs uma almofadinha no lugar de cada um: "É para sentar confortável."
 
 ## 四
 
 吃饭的时候，林风说起了皇后。外婆放下了筷子：「我认识她。她小时候住在我们村，常来我家吃饭。」
 Chīfàn de shíhou, Lín Fēng shuōqǐle huánghòu. Wàipó fàngxiàle kuàizi: "Wǒ rènshi tā. Tā xiǎo shíhou zhù zài wǒmen cūn, cháng lái wǒ jiā chīfàn."
+> Durante o jantar, Lin Feng falou da Rainha. A avó largou os pauzinhos: "Eu a conheço. Quando pequena, ela morava na nossa aldeia e vivia comendo lá em casa."
 
 「那个孩子为了做第一名，可以**不惜**一切。可是她心里很苦。」
 "Nàge háizi wèile zuò dì-yī míng, kěyǐ bùxī yíqiè. Kěshì tā xīn lǐ hěn kǔ."
+> "Aquela menina era capaz de tudo para ser a primeira. Mas, por dentro, sofria muito."
 
 ## 生词 · Glossário (palavras novas)
 
