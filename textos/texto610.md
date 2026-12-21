@@ -9,33 +9,41 @@
 
 离开草原以前，牧民们办了一个赛马会。草原的景色很**秀丽**，几十匹**骏马**在草地上跑，孩子们看得不想走。
 Líkāi cǎoyuán yǐqián, mùmínmen bànle yí ge sàimǎhuì. Cǎoyuán de jǐngsè hěn xiùlì, jǐshí pǐ jùnmǎ zài cǎodì shang pǎo, háizimen kàn de bù xiǎng zǒu.
+> Antes de deixarem a pradaria, os pastores fizeram uma corrida de cavalos. A paisagem da pradaria era muito bela; dezenas de cavalos corriam pelo pasto, e as crianças não queriam ir embora.
 
 骑得最快的是一个女孩，叫其其格。她平时很**内向**，不爱说话，可是骑上马就像变了一个人。
 Qí de zuì kuài de shì yí ge nǚhái, jiào Qíqígé. Tā píngshí hěn nèixiàng, bú ài shuōhuà, kěshì qíshang mǎ jiù xiàng biànle yí ge rén.
+> Quem cavalgava mais rápido era uma menina chamada Qiqige. Normalmente era muito introvertida e calada, mas, montada no cavalo, parecia outra pessoa.
 
 ## 二
 
 比赛那天是七月**下旬**，太阳**灼热**。其其格跑到一半，马突然倒下了。大家跑过去，发现马的腿上有一个小伤口，伤口发黑。
 Bǐsài nà tiān shì qī yuè xiàxún, tàiyáng zhuórè. Qíqígé pǎodào yíbàn, mǎ tūrán dǎoxià le. Dàjiā pǎo guòqu, fāxiàn mǎ de tuǐ shang yǒu yí ge xiǎo shāngkǒu, shāngkǒu fā hēi.
+> O dia da corrida foi no fim de julho, com um sol escaldante. No meio da corrida, o cavalo de Qiqige de repente caiu. Todos correram até lá e descobriram um pequeno ferimento na perna do cavalo, enegrecido.
 
 冷心用显微镜看了看，说：「这是**微观**的黑月水，很少，可是马受不了。」
 Lěng Xīn yòng xiǎnwēijìng kànle kàn, shuō: "Zhè shì wēiguān de hēiyuèshuǐ, hěn shǎo, kěshì mǎ shòu bu liǎo."
+> Leng Xin olhou no microscópio e disse: “É Água da Lua Negra microscópica; muito pouca, mas o cavalo não aguenta.”
 
 ## 三
 
 兽医说他**没辙**了。其其格抱着马哭。林风说：「**纵然**没有办法，我们也要试一试。」
 Shòuyī shuō tā méizhé le. Qíqígé bàozhe mǎ kū. Lín Fēng shuō: "Zòngrán méiyǒu bànfǎ, wǒmen yě yào shì yi shì."
+> O veterinário disse que não tinha mais o que fazer. Qiqige abraçava o cavalo chorando. Lin Feng disse: “Mesmo que não haja solução, temos que tentar.”
 
 冷心的冷光和林风的热光**并行**，一冷一热，慢慢地把黑水逼了出来。马站起来了。
 Lěng Xīn de lěngguāng hé Lín Fēng de règuāng bìngxíng, yì lěng yí rè, mànmàn de bǎ hēi shuǐ bīle chūlai. Mǎ zhàn qǐlai le.
+> A luz fria de Leng Xin e a luz quente de Lin Feng agiram juntas, uma fria e outra quente, e foram expulsando a água negra aos poucos. O cavalo se levantou.
 
 ## 四
 
 其其格很**过意不去**，说：「你们帮了我，我什么都没有给你们。」林风说：「草原的人经历过很多**风风雨雨**，**喜怒哀乐**都和大家分享。帮忙在这里是**司空见惯**的事。」
 Qíqígé hěn guòyìbúqù, shuō: "Nǐmen bāngle wǒ, wǒ shénme dōu méiyǒu gěi nǐmen." Lín Fēng shuō: "Cǎoyuán de rén jīnglìguo hěn duō fēngfēngyǔyǔ, xǐ-nù-āi-lè dōu hé dàjiā fēnxiǎng. Bāngmáng zài zhèli shì sīkōng-jiànguàn de shì."
+> Qiqige ficou muito sem jeito e disse: “Vocês me ajudaram, e eu não dei nada a vocês.” Lin Feng disse: “O povo da pradaria passou por muitas tempestades e divide com todos as alegrias e as tristezas. Aqui, ajudar é a coisa mais comum do mundo.”
 
 叶云说，牧民的羊毛以后可以和学校的义卖**挂钩**，一起卖。老人说，草原要**独立自主**，也要有朋友。孩子们还去**鉴赏**了牧民的老画，画上有一块会发光的石头。
 Yè Yún shuō, mùmín de yángmáo yǐhòu kěyǐ hé xuéxiào de yìmài guàgōu, yìqǐ mài. Lǎorén shuō, cǎoyuán yào dúlì-zìzhǔ, yě yào yǒu péngyou. Háizimen hái qù jiànshǎngle mùmín de lǎo huà, huà shang yǒu yí kuài huì fāguāng de shítou.
+> Ye Yun disse que, no futuro, a lã dos pastores poderia ser vinculada ao bazar beneficente da escola e vendida junto. O velho disse que a pradaria devia ser independente, mas também ter amigos. As crianças ainda foram apreciar as pinturas antigas dos pastores, onde havia uma pedra que brilhava.
 
 ## 生词 · Glossário (palavras novas)
 
