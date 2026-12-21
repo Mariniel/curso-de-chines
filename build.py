@@ -71,3 +71,12 @@ out.write_text('// Gerado por build.py. Não edite à mão.\n'
                f'window.WORDS = {json.dumps(words, ensure_ascii=False)};\n'
                f'window.TEXTS = {json.dumps(texts, ensure_ascii=False)};\n', encoding='utf-8')
 print(f'{len(words)} palavras, {len(texts)} textos -> {out}')
+
+# força o navegador a baixar o words.js novo (evita cópia antiga no cache)
+import hashlib
+ver = hashlib.md5(out.read_bytes()).hexdigest()[:8]
+idx = root / 'site' / 'index.html'
+h = idx.read_text(encoding='utf-8')
+h2 = re.sub(r'src="words\.js(\?v=\w+)?"', f'src="words.js?v={ver}"', h)
+if h2 != h:
+    idx.write_text(h2, encoding='utf-8')
