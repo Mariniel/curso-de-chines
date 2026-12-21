@@ -9,33 +9,41 @@
 
 冷心的爸爸从村子里来看外孙。他带了两只**家禽**，还有一袋自己种的**作物**。林风叫他「**岳父**」，他笑着说：「叫爸就行了。」
 Lěng Xīn de bàba cóng cūnzi lǐ lái kàn wàisūn. Tā dàile liǎng zhī jiāqín, hái yǒu yí dài zìjǐ zhòng de zuòwù. Lín Fēng jiào tā "yuèfù", tā xiàozhe shuō: "Jiào bà jiù xíng le."
+> O pai de Leng Xin veio da aldeia ver o neto. Trouxe duas aves e um saco de grãos que ele mesmo plantou. Lin Feng o chamou de “sogro”, e ele disse rindo: “Pode me chamar de pai.”
 
 冷先生本来要早一点到，可是下大雨，他在车站**滞留**了一天。一个**好心人**让他在家里住了一晚。
 Lěng xiānsheng běnlái yào zǎo yìdiǎn dào, kěshì xià dà yǔ, tā zài chēzhàn zhìliúle yì tiān. Yí ge hǎoxīnrén ràng tā zài jiālǐ zhùle yì wǎn.
+> O Sr. Leng devia ter chegado mais cedo, mas choveu muito e ele ficou retido um dia na estação. Uma pessoa bondosa o deixou passar a noite na casa dela.
 
 ## 二
 
 冷先生帮忙**看护**林白。林光在院子里用手**抠**土，种了几棵花，说要**点缀**一下外公的房间。
 Lěng xiānsheng bāngmáng kānhù Lín Bái. Lín Guāng zài yuànzi lǐ yòng shǒu kōu tǔ, zhòngle jǐ kē huā, shuō yào diǎnzhuì yíxià wàigōng de fángjiān.
+> O Sr. Leng ajudava a cuidar de Lin Bai. Lin Guang cavou a terra do quintal com as mãos e plantou algumas flores, dizendo que era para enfeitar o quarto do avô materno.
 
 冷先生以前在黑月宗待过，他很了解冷光。他说：「冬家的人，冷光是天生的。可是冷光**合乎**自然，不是坏东西，坏的是想用它害人的心。」
 Lěng xiānsheng yǐqián zài Hēiyuèzōng dāiguo, tā hěn liǎojiě lěngguāng. Tā shuō: "Dōng jiā de rén, lěngguāng shì tiānshēng de. Kěshì lěngguāng héhū zìrán, bú shì huài dōngxi, huài de shì xiǎng yòng tā hài rén de xīn."
+> O Sr. Leng tinha passado um tempo na Seita da Lua Negra e conhecia bem a luz fria. Ele disse: “Na família Dong, a luz fria é de nascença. Mas a luz fria é natural, não é coisa ruim; ruim é o coração que quer usá-la para fazer mal aos outros.”
 
 ## 三
 
 那天夜里，林白突然哭了，身上发出一点冷冷的蓝光。冷先生说：「他的光**觉醒**了。他的光里有冷光！」
 Nà tiān yèlǐ, Lín Bái tūrán kū le, shēn shang fāchū yìdiǎn lěnglěng de lán guāng. Lěng xiānsheng shuō: "Tā de guāng juéxǐng le. Tā de guāng lǐ yǒu lěngguāng!"
+> Naquela noite, Lin Bai de repente chorou, e seu corpo soltou uma luzinha azul e fria. O Sr. Leng disse: “A luz dele despertou. A luz dele tem luz fria!”
 
 爷爷看着孩子，说：「林家和冷家，一热一冷。这个孩子，以后会很不一样。」
 Yéye kànzhe háizi, shuō: "Lín jiā hé Lěng jiā, yí rè yì lěng. Zhège háizi, yǐhòu huì hěn bù yíyàng."
+> O avô olhou para a criança e disse: “A família Lin e a família Leng: uma quente e uma fria. Este menino vai ser muito diferente.”
 
 ## 四
 
 展览会下星期开。林风要**动身**去首都了。他看了展览馆的**格局**图，说：「地下的房间是**咽喉**，我们要守住那里。」
 Zhǎnlǎnhuì xià xīngqī kāi. Lín Fēng yào dòngshēn qù shǒudū le. Tā kànle zhǎnlǎnguǎn de géjú tú, shuō: "Dìxià de fángjiān shì yānhóu, wǒmen yào shǒuzhù nàli."
+> A exposição abria na semana seguinte. Lin Feng ia partir para a capital. Olhou a planta do pavilhão e disse: “A sala do subsolo é o ponto vital; precisamos protegê-la.”
 
 学生们都说：「**敬爱**的校长，你要小心！」冷心**督促**他多带几个人。林风**选用**了高飞、阿亮和小洋。
 Xuéshengmen dōu shuō: "Jìng'ài de xiàozhǎng, nǐ yào xiǎoxīn!" Lěng Xīn dūcù tā duō dài jǐ ge rén. Lín Fēng xuǎnyòngle Gāo Fēi, Ā Liàng hé Xiǎo Yáng.
+> Os alunos todos disseram: “Querido diretor, tome cuidado!” Leng Xin insistiu para que ele levasse mais gente. Lin Feng escolheu Gao Fei, A Liang e Xiaoyang.
 
 ## 生词 · Glossário (palavras novas)
 
