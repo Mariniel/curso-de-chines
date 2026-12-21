@@ -9,33 +9,41 @@
 
 地震以后，冷心的诊所来了很多病人，**人手**不够。有的孩子只是有一点**不适**，家长就要抗生素。冷心说：「抗生素不能**滥用**。」
 Dìzhèn yǐhòu, Lěng Xīn de zhěnsuǒ láile hěn duō bìngrén, rénshǒu bú gòu. Yǒu de háizi zhǐ shì yǒu yìdiǎn búshì, jiāzhǎng jiù yào kàngshēngsù. Lěng Xīn shuō: "Kàngshēngsù bù néng lànyòng."
+> Depois do terremoto, chegaram muitos pacientes à clínica de Leng Xin, e faltava gente para atender. Algumas crianças só tinham um pequeno mal-estar, e os pais já queriam antibiótico. Leng Xin disse: "Antibiótico não pode ser usado indiscriminadamente."
 
 王局长打来电话：「那个外国董事的钱，已经被**冻结**了。他的案子**暂**时结束了。」
 Wáng júzhǎng dǎlái diànhuà: "Nàge wàiguó dǒngshì de qián, yǐjīng bèi dòngjié le. Tā de ànzi zànshí jiéshù le."
+> O chefe Wang telefonou: "O dinheiro daquele diretor estrangeiro já foi congelado. O caso dele está encerrado por enquanto."
 
 ## 二
 
 周末，林风带林光去公园。公园里有一大片**草坪**，草坪边上种了几百**株**花。
 Zhōumò, Lín Fēng dài Lín Guāng qù gōngyuán. Gōngyuán lǐ yǒu yí dà piàn cǎopíng, cǎopíng biān shang zhòngle jǐbǎi zhū huā.
+> No fim de semana, Lin Feng levou Lin Guang ao parque. No parque havia um grande gramado, com centenas de flores plantadas na borda.
 
 林风接了一个电话，回头一看，林光不见了！
 Lín Fēng jiēle yí ge diànhuà, huítóu yí kàn, Lín Guāng bú jiàn le!
+> Lin Feng atendeu um telefonema e, quando se virou, Lin Guang tinha sumido!
 
 ## 三
 
 林风很急。他觉得林光不会走远，可是她太小了，**迷路**的**概率**很大。他**越过**草坪，到处找。
 Lín Fēng hěn jí. Tā juéde Lín Guāng bú huì zǒu yuǎn, kěshì tā tài xiǎo le, mílù de gàilǜ hěn dà. Tā yuèguò cǎopíng, dàochù zhǎo.
+> Lin Feng ficou desesperado. Achava que Lin Guang não iria longe, mas ela era muito pequena, e a chance de se perder era grande. Ele atravessou o gramado procurando por toda parte.
 
 这时，他看到花中间有一点光，像一条**隐形**的线，指向一个地方。林光坐在花里，手里拿着一朵花，正在笑。
 Zhè shí, tā kàndào huā zhōngjiān yǒu yìdiǎn guāng, xiàng yì tiáo yǐnxíng de xiàn, zhǐxiàng yí ge dìfang. Lín Guāng zuò zài huā lǐ, shǒu lǐ názhe yì duǒ huā, zhèngzài xiào.
+> Nesse momento, viu entre as flores um pontinho de luz, como uma linha invisível, apontando para um lugar. Lin Guang estava sentada entre as flores, com uma flor na mão, rindo.
 
 ## 四
 
 林风抱起她，心里的害怕慢慢地**愈合**了。他对冷心说：「我太**丢人**了，连女儿都看不住。」冷心笑了：「你是宗主，可是在家里，你只是一个爸爸。**大局**我来管。」
 Lín Fēng bàoqǐ tā, xīn lǐ de hàipà mànmàn de yùhé le. Tā duì Lěng Xīn shuō: "Wǒ tài diūrén le, lián nǚ'ér dōu kān bu zhù." Lěng Xīn xiào le: "Nǐ shì zōngzhǔ, kěshì zài jiā lǐ, nǐ zhǐ shì yí ge bàba. Dàjú wǒ lái guǎn."
+> Lin Feng a pegou no colo, e o medo foi passando aos poucos. Ele disse a Leng Xin: "Que vergonha; não consigo nem tomar conta da minha filha." Leng Xin riu: "Você é o líder da seita, mas em casa é só um pai. Das coisas grandes, cuido eu."
 
 冷心说：「**稍后**我们一起回家，给她**营造**一个安静的晚上。」
 Lěng Xīn shuō: "Shāohòu wǒmen yìqǐ huíjiā, gěi tā yíngzào yí ge ānjìng de wǎnshang."
+> Leng Xin disse: "Daqui a pouco vamos para casa juntos e preparamos uma noite tranquila para ela."
 
 ## 生词 · Glossário (palavras novas)
 
